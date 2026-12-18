@@ -4,6 +4,8 @@ Upload a full-body photo. The app works out your **body shape, build, skin depth
 
 AIML mini project · Python · Flask · scikit-learn · OpenCV · MediaPipe
 
+**Live app:** https://ai-stylist-8phn.onrender.com · **Full explanation for the viva:** [docs/AI_Stylist_Explained.pdf](docs/AI_Stylist_Explained.pdf)
+
 ---
 
 ## Run it on your computer
