@@ -83,19 +83,32 @@ def _serper(q, country):
             for x in data.get("shopping", [])]
 
 
-def search(query, gender, country="in", n=20):
+PROVIDERS = (("serpapi", "SERPAPI_KEY", "_serpapi"), ("serper", "SERPER_API_KEY", "_serper"))
+LAST = {}  # which service answered the last search, shown in the API reply
+
+
+def available():
+    return [name for name, key, _ in PROVIDERS if os.environ.get(key)]
+
+
+def search(query, gender, country="in", n=20, only=None):
     if not enabled():
         raise RuntimeError("Live search is off: add SERPAPI_KEY or SERPER_API_KEY and restart")
     q = query if gender.lower() in query.lower() else f"{gender.lower()} {query}"
-    providers = [f for k, f in (("SERPAPI_KEY", _serpapi), ("SERPER_API_KEY", _serper)) if os.environ.get(k)]
+    providers = [(name, globals()[fn]) for name, key, fn in PROVIDERS
+                 if os.environ.get(key) and (not only or name == only)]
+    if not providers:
+        raise RuntimeError(f"{only} has no key set")
     results, errors = [], []
-    for provider in providers:  # SerpApi first; Serper if SerpApi fails or finds nothing
+    LAST.clear()
+    for name, provider in providers:  # SerpApi first; Serper if SerpApi fails or finds nothing
         try:
             results = provider(q, country)
         except Exception as e:
-            errors.append(str(e))
+            errors.append(f"{name}: {e}")
             continue
         if results:
+            LAST.update(provider=name, skipped=errors)
             break
     if not results and errors:
         raise RuntimeError("; ".join(errors))

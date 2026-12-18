@@ -191,7 +191,7 @@ def api_live_search():
     if len(q) < 2:
         return jsonify(results=[])
     try:
-        items = live_search.search(q, request.args.get("gender", "Women"))
+        items = live_search.search(q, request.args.get("gender", "Women"), only=request.args.get("provider"))
     except Exception as e:
         return jsonify(error=str(e)), 400
     slot = request.args.get("slot")
@@ -202,7 +202,13 @@ def api_live_search():
     stars = rec.predict(profile, items, occasion) if items else []
     out = [item_json(it["id"], dict(score=round(float(p), 2))) for it, p in zip(items, stars)]
     out.sort(key=lambda r: r["score"], reverse=True)  # best match for you first
-    return jsonify(results=out)
+    return jsonify(results=out, provider=live_search.LAST.get("provider"), skipped=live_search.LAST.get("skipped", []))
+
+
+@app.get("/api/status")
+def api_status():
+    """Which services have a key set (names only, never the keys)."""
+    return jsonify(tryon=tryon.available(), live_search=live_search.available())
 
 
 @app.post("/api/event")
