@@ -1,4 +1,4 @@
-# AI Personal Stylist
+# Attyra: AI Personal Stylist
 
 Upload a full-body photo. The app works out your **body shape, build, skin depth and undertone**, asks what the outfit is for, and recommends outfits with a **machine-learning model that keeps learning from your ratings and swaps**. You can try outfits on (Runware), swap any piece, search real products on Google Shopping, and open "Shop similar" links.
 

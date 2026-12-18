@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Personal Stylist</title>
+<title>Attyra · your AI stylist</title>
+<link rel="icon" href="/static/favicon.ico" sizes="any">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5a52d8">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">AI Personal Stylist</div>
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="">Attyra <small>your AI stylist</small></a>
   <nav><a class="active" href="/">Stylist</a><a href="/model">Model performance</a></nav>
 </header>
 
@@ -129,10 +132,10 @@
           <span class="muted small">Model:</span>
           <label{% if 'runpod' not in tryon_providers %} class="off" title="Add RUNPOD_API_KEY to turn this on"{% endif %}>
             <input type="radio" name="tryon-model" value="runpod" {% if 'runpod' not in tryon_providers %}disabled{% endif %}>
-            <span>Runpod P-Image Edit <em>~5 s · $0.01</em></span></label>
+            <span>Runpod · P-Image Edit <em>~5 s · $0.01</em></span></label>
           <label{% if 'runware' not in tryon_providers %} class="off" title="Add RUNWARE_API_KEY to turn this on"{% endif %}>
             <input type="radio" name="tryon-model" value="runware" {% if 'runware' not in tryon_providers %}disabled{% endif %}>
-            <span>Runware try-on <em>~10 s · $0.02</em></span></label>
+            <span>Runware · Pruna Try-On <em>~10 s · $0.02</em></span></label>
         </div>
         <button class="primary" id="tryon-btn">Try it on</button>
         {% if not tryon_enabled %}<p class="muted small">Try-on is off. Add RUNPOD_API_KEY or RUNWARE_API_KEY and restart. The garments are shown instead.</p>{% endif %}

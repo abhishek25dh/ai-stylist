@@ -216,7 +216,7 @@ function tryonModel() {
 document.querySelectorAll('input[name="tryon-model"]').forEach(r => {
   r.checked = r.value === tryonModel();
   r.addEventListener("change", () => { localStorage.setItem(TRYON_KEY, r.value);
-    toast(`Try-on will use ${r.value === "runpod" ? "Runpod P-Image Edit" : "Runware"}`); });
+    toast(`Try-on will use ${r.value === "runpod" ? "Runpod · P-Image Edit" : "Runware · Pruna Try-On"}`); });
 });
 $("#tryon-btn").addEventListener("click", async () => {
   if (!TRYON) {
@@ -225,7 +225,7 @@ $("#tryon-btn").addEventListener("click", async () => {
   }
   if (!S.photoId && !S.photoFile) { toast("Upload your photo first to use try-on"); return; }
   const model = tryonModel();
-  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you with ${model === "runpod" ? "Runpod P-Image Edit… (about 5 s)" : "Runware… (about 10 s)"}</span></div>`;
+  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you with ${model === "runpod" ? "Runpod · P-Image Edit… (about 5 s)" : "Runware · Pruna Try-On… (about 10 s)"}</span></div>`;
   const started = Date.now();
   const startJob = () => api("/api/tryon", { photo_id: S.photoId, item_ids: S.cur.items.map(x => x.id),
     items: S.cur.items.filter(x => x.source === "live"), profile: S.profile, occasion: S.occasion, provider: model });

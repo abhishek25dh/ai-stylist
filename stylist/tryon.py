@@ -111,7 +111,7 @@ def _runpod(person_path, garments, static_dir):
 
 
 CALL = {"runpod": _runpod, "runware": _runware}
-LABEL = {"runpod": "Runpod P-Image Edit", "runware": "Runware try-on"}
+LABEL = {"runpod": "Runpod · P-Image Edit", "runware": "Runware · Pruna Try-On"}
 
 
 def _run(job_id, person_path, garments, static_dir, provider):

@@ -1,4 +1,4 @@
-"""AI Personal Stylist - Flask web app.
+"""Attyra (AI Personal Stylist) - Flask web app.
 
 Run:  python app.py      then open http://127.0.0.1:8000
 """
