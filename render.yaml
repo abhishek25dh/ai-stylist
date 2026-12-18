@@ -4,6 +4,8 @@ services:
     runtime: docker
     plan: free
     envVars:
+      - key: RUNPOD_API_KEY
+        sync: false
       - key: RUNWARE_API_KEY
         sync: false
       - key: SERPAPI_KEY

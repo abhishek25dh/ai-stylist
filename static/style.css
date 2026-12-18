@@ -127,3 +127,12 @@ button.secondary:hover{border-color:#b5542c}
 .wd-acts a{color:var(--accent2)}
 .btn-s.wd.on{background:#eef3f1;border-color:var(--accent2);color:var(--accent2)}
 #wd-tryon:disabled{opacity:.55;cursor:default}
+
+/* try-on model picker */
+.tryon-model{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 8px}
+.tryon-model label{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #ddd;border-radius:999px;cursor:pointer;font-size:.9em;background:#fff}
+.tryon-model label:has(input:checked){border-color:#222;background:#222;color:#fff}
+.tryon-model label:has(input:checked) em{color:#ddd}
+.tryon-model input{margin:0;accent-color:#222}
+.tryon-model em{font-style:normal;color:#888;font-size:.85em}
+.tryon-model label.off{opacity:.45;cursor:not-allowed}

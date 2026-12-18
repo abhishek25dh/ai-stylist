@@ -88,7 +88,7 @@ def clean_occasion(o):
 def index():
     resp = make_response(render_template(
         "index.html", presets=PRESETS, occasions=OCCASION_LABELS, shapes=BODY_SHAPES, builds=BUILDS,
-        depths=SKIN_DEPTHS, undertones=UNDERTONES, colours=COLOURS, tryon_enabled=tryon.enabled(), live_enabled=live_search.enabled()))
+        depths=SKIN_DEPTHS, undertones=UNDERTONES, colours=COLOURS, tryon_enabled=tryon.enabled(), tryon_providers=tryon.available(), live_enabled=live_search.enabled()))
     if not request.cookies.get("uid"):
         resp.set_cookie("uid", uuid.uuid4().hex[:16], max_age=60 * 60 * 24 * 365, samesite="Lax")
     return resp
@@ -251,7 +251,7 @@ def restore_live_items(items):
 @app.post("/api/tryon")
 def api_tryon():
     if not tryon.enabled():
-        return jsonify(error="Try-on is off: add RUNWARE_API_KEY to .env and restart"), 400
+        return jsonify(error="Try-on is off: add RUNPOD_API_KEY or RUNWARE_API_KEY and restart"), 400
     d = request.get_json(force=True)
     restore_live_items(d.get("items"))
     photo = os.path.join(UPLOADS, os.path.basename(d.get("photo_id", "")) + ".jpg")
@@ -265,9 +265,13 @@ def api_tryon():
             continue
         if it:
             img = it["image"]
-            srcs.append(img if img.startswith("http") else
-                        os.path.join(KAGGLE_IMG, img.split("/", 1)[1]) if img.startswith("kaggle_img/") else img)
-    job = tryon.start(photo, srcs, os.path.join(ROOT, "static"))
+            src = (img if img.startswith("http") else
+                   os.path.join(KAGGLE_IMG, img.split("/", 1)[1]) if img.startswith("kaggle_img/") else img)
+            desc = f'{it["colour"].replace("_", " ")} {PRETTY.get(it["article"], it["article"]).lower()}'
+            srcs.append(dict(src=src, desc=desc))
+    if not srcs:
+        return jsonify(error="Nothing to try on in this outfit"), 400
+    job = tryon.start(photo, srcs, os.path.join(ROOT, "static"), d.get("provider") or tryon.DEFAULT)
     feedback.log_event(uid(), "tryon", [i for i in d.get("item_ids", []) if catalog.get(i)],
                        clean_profile(d.get("profile", {})), clean_occasion(d.get("occasion")))
     return jsonify(job=job)

@@ -1,8 +1,12 @@
-"""Virtual try-on through Runware's REST API (runs in a background thread; the UI polls).
+"""Virtual try-on, run in a background thread while the page polls. Two providers:
 
-Docs: POST https://api.runware.ai/v1, header `Authorization: Bearer <key>`, body = list of tasks.
-Model default: prunaai:p-image@try-on (person + several garments in one request).
-Set RUNWARE_API_KEY (and optionally RUNWARE_MODEL) in .env.
+  runpod  - Pruna P-Image Edit on Runpod (default): about 5 s and $0.01. A multi-image editor, so the
+            prompt names each garment and its colour. POST https://api.runpod.ai/v2/p-image-edit/runsync.
+            Key: RUNPOD_API_KEY.
+  runware - Pruna p-image try-on on Runware: about 10 s and $0.02, a dedicated try-on model that stays
+            closest to the product photo. POST https://api.runware.ai/v1. Key: RUNWARE_API_KEY.
+
+If the chosen provider has no key, or fails, the other one is used.
 """
 import base64
 import mimetypes
@@ -17,8 +21,17 @@ API_URL = os.environ.get("RUNWARE_API_URL", "https://api.runware.ai/v1")
 _jobs = {}
 
 
+RUNPOD_URL = os.environ.get("RUNPOD_TRYON_URL", "https://api.runpod.ai/v2/p-image-edit/runsync")
+PROVIDERS = {"runpod": "RUNPOD_API_KEY", "runware": "RUNWARE_API_KEY"}
+DEFAULT = "runpod"
+
+
+def available():
+    return [p for p, key in PROVIDERS.items() if os.environ.get(key)]
+
+
 def enabled():
-    return bool(os.environ.get("RUNWARE_API_KEY"))
+    return bool(available())
 
 
 def _image_ref(src, static_dir):
@@ -44,41 +57,88 @@ def _person_ref(path, max_side=1024):
     return "data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode()
 
 
-def _run(job_id, person_path, garment_srcs, static_dir):
-    job = _jobs[job_id]
+def _runware(person_path, garments, static_dir):
+    refs = [{"image": _person_ref(person_path), "role": "person"}]
+    refs += [{"image": _image_ref(g["src"], static_dir), "role": "garment"} for g in garments]
+    task = {
+        "taskType": "imageInference",
+        "taskUUID": str(uuid.uuid4()),
+        "model": os.environ.get("RUNWARE_MODEL", "prunaai:p-image@try-on"),
+        "inputs": {"referenceImages": refs},
+    }
+    if "p-image" in task["model"]:
+        task["settings"] = {"turbo": True}
+    r = requests.post(API_URL, json=[task], timeout=180,
+                      headers={"Authorization": f"Bearer {os.environ['RUNWARE_API_KEY']}"})
+    body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    if r.status_code >= 400 or body.get("errors"):
+        err = (body.get("errors") or [{}])[0]
+        raise RuntimeError(err.get("message") or f"HTTP {r.status_code}: {r.text[:300]}")
+    data = (body.get("data") or [{}])[0]
+    url = data.get("imageURL") or data.get("imageDataURI")
+    if not url and data.get("imageBase64Data"):
+        url = "data:image/jpeg;base64," + data["imageBase64Data"]
+    if not url:
+        raise RuntimeError("Runware returned no image")
+    return url, data.get("cost")
+
+
+def runpod_prompt(garments):
+    """e.g. 'Dress the person from image 1 in the maroon blazer from image 2 and the charcoal trousers from image 3'.
+    Naming the colour matters: without it the editor may drift (charcoal trousers came out navy in tests)."""
+    parts = [f"the {g['desc']} from image {i + 2}" for i, g in enumerate(garments)]
+    wear = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return (f"Virtual try-on. Image 1 is the person. Dress the person from image 1 in {wear}. Keep the person's "
+            "face, hair, body shape, pose, hands and the background exactly the same. Show the full body from head "
+            "to feet. Match each garment's colour, fabric and details exactly. Realistic fit.")
+
+
+def _runpod(person_path, garments, static_dir):
+    images = [_person_ref(person_path)] + [_image_ref(g["src"], static_dir) for g in garments[:4]]
+    r = requests.post(RUNPOD_URL, timeout=120,
+                      headers={"Authorization": f"Bearer {os.environ['RUNPOD_API_KEY']}"},
+                      json={"input": {"prompt": runpod_prompt(garments[:4]), "images": images,
+                                      "aspect_ratio": "match_input_image", "seed": -1}})
     try:
-        refs = [{"image": _person_ref(person_path), "role": "person"}]
-        refs += [{"image": _image_ref(g, static_dir), "role": "garment"} for g in garment_srcs]
-        task = {
-            "taskType": "imageInference",
-            "taskUUID": str(uuid.uuid4()),
-            "model": os.environ.get("RUNWARE_MODEL", "prunaai:p-image@try-on"),
-            "inputs": {"referenceImages": refs},
-        }
-        if "p-image" in task["model"]:
-            task["settings"] = {"turbo": True}
-        r = requests.post(API_URL, json=[task], timeout=180,
-                          headers={"Authorization": f"Bearer {os.environ['RUNWARE_API_KEY']}"})
-        body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
-        if r.status_code >= 400 or body.get("errors"):
-            err = (body.get("errors") or [{}])[0]
-            raise RuntimeError(err.get("message") or f"HTTP {r.status_code}: {r.text[:300]}")
-        data = (body.get("data") or [{}])[0]
-        url = data.get("imageURL") or data.get("imageDataURI")
-        if not url and data.get("imageBase64Data"):
-            url = "data:image/jpeg;base64," + data["imageBase64Data"]
-        if not url:
-            raise RuntimeError("Runware returned no image")
-        job.update(status="done", image=url, cost=data.get("cost"))
-    except Exception as e:
-        job.update(status="error", error=str(e))
+        body = r.json()
+    except ValueError:
+        raise RuntimeError(f"Runpod HTTP {r.status_code}")
+    out = body.get("output") if isinstance(body.get("output"), dict) else {}
+    url = out.get("result")
+    if r.status_code >= 400 or not url:
+        raise RuntimeError(body.get("detail") or body.get("error") or f"Runpod status {body.get('status')}")
+    return url, out.get("cost")
+
+
+CALL = {"runpod": _runpod, "runware": _runware}
+LABEL = {"runpod": "Runpod P-Image Edit", "runware": "Runware try-on"}
+
+
+def _run(job_id, person_path, garments, static_dir, provider):
+    job = _jobs[job_id]
+    order = [provider] + [p for p in available() if p != provider]
+    errors = []
+    for p in order:
+        if p not in available():
+            continue
+        try:
+            url, cost = CALL[p](person_path, garments, static_dir)
+            job.update(status="done", image=url, cost=cost, provider=p, provider_label=LABEL[p],
+                       fallback=p != provider, note="; ".join(errors))
+            break
+        except Exception as e:
+            errors.append(f"{LABEL[p]}: {e}")
+    else:
+        job.update(status="error", error="; ".join(errors) or "No try-on provider is set up")
     job["seconds"] = round(time.time() - job["started"], 1)
 
 
-def start(person_path, garment_srcs, static_dir):
+def start(person_path, garments, static_dir, provider=DEFAULT):
+    """garments: list of dict(src=image path or URL, desc='maroon blazer')."""
+    provider = provider if provider in PROVIDERS else DEFAULT
     job_id = uuid.uuid4().hex[:12]
-    _jobs[job_id] = dict(status="running", started=time.time())
-    threading.Thread(target=_run, args=(job_id, person_path, garment_srcs, static_dir), daemon=True).start()
+    _jobs[job_id] = dict(status="running", started=time.time(), provider=provider)
+    threading.Thread(target=_run, args=(job_id, person_path, garments, static_dir, provider), daemon=True).start()
     return job_id
 
 

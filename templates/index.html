@@ -125,8 +125,17 @@
     <div class="detail">
       <div class="tryon">
         <div class="tryon-box" id="tryon-box"><span class="muted">Try-on preview appears here</span></div>
+        <div class="tryon-model" role="radiogroup" aria-label="Try-on model">
+          <span class="muted small">Model:</span>
+          <label{% if 'runpod' not in tryon_providers %} class="off" title="Add RUNPOD_API_KEY to turn this on"{% endif %}>
+            <input type="radio" name="tryon-model" value="runpod" {% if 'runpod' not in tryon_providers %}disabled{% endif %}>
+            <span>Runpod P-Image Edit <em>~5 s · $0.01</em></span></label>
+          <label{% if 'runware' not in tryon_providers %} class="off" title="Add RUNWARE_API_KEY to turn this on"{% endif %}>
+            <input type="radio" name="tryon-model" value="runware" {% if 'runware' not in tryon_providers %}disabled{% endif %}>
+            <span>Runware try-on <em>~10 s · $0.02</em></span></label>
+        </div>
         <button class="primary" id="tryon-btn">Try it on</button>
-        {% if not tryon_enabled %}<p class="muted small">Try-on is off. Add RUNWARE_API_KEY to .env and restart. The garments are shown instead.</p>{% endif %}
+        {% if not tryon_enabled %}<p class="muted small">Try-on is off. Add RUNPOD_API_KEY or RUNWARE_API_KEY and restart. The garments are shown instead.</p>{% endif %}
       </div>
       <div class="detail-right">
         <div class="score-line"><b id="d-score"></b> <span class="muted small" id="d-reasons"></span></div>
@@ -156,6 +165,7 @@
 <script>
 const SHAPES = {{ shapes|tojson }};
 const TRYON = {{ 'true' if tryon_enabled else 'false' }};
+const TRYON_PROVIDERS = {{ tryon_providers | tojson }};
 const LIVE = {{ 'true' if live_enabled else 'false' }};
 </script>
 <script src="/static/app.js"></script>

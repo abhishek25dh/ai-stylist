@@ -206,16 +206,29 @@ $("#alt-row").addEventListener("click", e => {
   $("#alts-title").textContent = `Swap ${a.article.toLowerCase()}`;
   renderDetail(); toast("Swapped. Noted what you prefer");
 });
+// Try-on model picker: Runpod P-Image Edit by default, the choice is remembered
+const TRYON_KEY = "stylist_tryon_model_v1";
+function tryonModel() {
+  const saved = localStorage.getItem(TRYON_KEY);
+  if (TRYON_PROVIDERS.includes(saved)) return saved;
+  return TRYON_PROVIDERS.includes("runpod") ? "runpod" : (TRYON_PROVIDERS[0] || "runpod");
+}
+document.querySelectorAll('input[name="tryon-model"]').forEach(r => {
+  r.checked = r.value === tryonModel();
+  r.addEventListener("change", () => { localStorage.setItem(TRYON_KEY, r.value);
+    toast(`Try-on will use ${r.value === "runpod" ? "Runpod P-Image Edit" : "Runware"}`); });
+});
 $("#tryon-btn").addEventListener("click", async () => {
   if (!TRYON) {
     $("#tryon-box").innerHTML = `<div class="pics">${S.cur.items.map(it => `<img src="${esc(it.image)}" style="width:48%;margin:1%">`).join("")}</div>`;
     toast("Try-on is off. Showing the garments instead"); return;
   }
   if (!S.photoId && !S.photoFile) { toast("Upload your photo first to use try-on"); return; }
-  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you… (about 10 s)</span></div>`;
+  const model = tryonModel();
+  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you with ${model === "runpod" ? "Runpod P-Image Edit… (about 5 s)" : "Runware… (about 10 s)"}</span></div>`;
   const started = Date.now();
   const startJob = () => api("/api/tryon", { photo_id: S.photoId, item_ids: S.cur.items.map(x => x.id),
-    items: S.cur.items.filter(x => x.source === "live"), profile: S.profile, occasion: S.occasion });
+    items: S.cur.items.filter(x => x.source === "live"), profile: S.profile, occasion: S.occasion, provider: model });
   const fail = msg => { $("#tryon-box").innerHTML = `<span class="muted">Try-on failed: ${esc(msg)}. Press "Try it on" again.</span>`; };
   try {
     let job;
@@ -230,8 +243,9 @@ $("#tryon-btn").addEventListener("click", async () => {
       try { s = await api(`/api/tryon/${job}`); } catch (e) { return fail(e.message); }
       if (s.status === "running") return Date.now() - started > 90000 ? fail("it took too long") : setTimeout(poll, 1000);
       if (s.status === "done") {
-        showTryon(s.image, `Done in ${s.seconds} s · saved to your looks`);
-        addLook({ image: s.image, outfit: JSON.parse(JSON.stringify(S.cur)), occasion: S.occasion, seconds: s.seconds });
+        const by = s.provider_label ? ` with ${s.provider_label}${s.fallback ? " (backup, the chosen model failed)" : ""}` : "";
+        showTryon(s.image, `Done in ${s.seconds} s${by} · saved to your looks`);
+        addLook({ image: s.image, outfit: JSON.parse(JSON.stringify(S.cur)), occasion: S.occasion, seconds: s.seconds, model: s.provider_label });
       }
       else fail(s.error);
     };
