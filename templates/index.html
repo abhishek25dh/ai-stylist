@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Personal Stylist</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AI Personal Stylist</div>
+  <nav><a class="active" href="/">Stylist</a><a href="/model">Model performance</a></nav>
+</header>
+
+<main class="wrap">
+  <!-- STEP 1: photo -->
+  <section class="card" id="step-photo">
+    <h2><span class="num">1</span> Your photo</h2>
+    <div class="photo-row">
+      <label class="drop" id="drop">
+        <input type="file" id="photo" accept="image/*" hidden>
+        <img id="preview" alt="" hidden>
+        <span id="drop-text">Tap to choose a full-body, front-facing photo</span>
+      </label>
+      <div class="photo-side">
+        <div class="seg" id="gender">
+          <button data-v="Women" class="on">Women</button><button data-v="Men">Men</button>
+        </div>
+        <ul class="tips">
+          <li>Stand straight, head to toe in the frame</li>
+          <li>Fitted clothes, arms slightly away from the body</li>
+          <li>Daylight, plain background</li>
+        </ul>
+        <button class="primary" id="analyze" disabled>Analyse my photo</button>
+        <button class="link" id="manual">No photo? Set my profile by hand</button>
+        <p class="muted small">Your photo stays on this computer. It is only sent to the try-on service when you press "Try it on".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: profile -->
+  <section class="card" id="step-profile" hidden>
+    <h2><span class="num">2</span> Your profile</h2>
+    <div class="profile-row">
+      <img id="annotated" class="annotated" alt="Measured silhouette" hidden>
+      <div class="profile-fields">
+        <div class="field"><label>Body shape</label><select id="p-shape"></select></div>
+        <div class="field"><label>Build</label><select id="p-build">{% for b in builds %}<option>{{b}}</option>{% endfor %}</select></div>
+        <div class="field"><label>Skin depth</label>
+          <div class="inline"><span class="swatch" id="skin-swatch"></span><select id="p-depth">{% for d in depths %}<option>{{d}}</option>{% endfor %}</select></div></div>
+        <div class="field"><label>Undertone</label><select id="p-tone">{% for u in undertones %}<option>{{u}}</option>{% endfor %}</select></div>
+        <div id="analysis-notes" class="muted small"></div>
+        <p class="muted small">Wrong? Change it. Your correction is saved and used to train the body-shape classifier.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: question + filters -->
+  <section class="card" id="step-ask" hidden>
+    <h2><span class="num">3</span> What do you need?</h2>
+    <div class="ask">
+      <input id="question" placeholder="e.g. suggest me an outfit for college, no yellow">
+      <button class="primary" id="ask-btn">Ask</button>
+    </div>
+    <div class="chips" id="presets">
+      {% for p in presets %}<button class="chip" data-occ="{{p.occasion}}" data-filters='{{p.filters|tojson}}'>{{p.label}}</button>{% endfor %}
+    </div>
+    <details class="filters" id="filters-box">
+      <summary>Filters</summary>
+      <div class="filter-grid">
+        <div class="field"><label>Occasion</label><select id="f-occ">{% for k, v in occasions.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></div>
+        <div class="field"><label>Style</label><select id="f-style"><option value="">Any</option><option value="western">Western</option><option value="ethnic">Ethnic</option></select></div>
+        <div class="field"><label><input type="checkbox" id="f-solid"> Plain colours only</label></div>
+        <div class="field wide"><label>Avoid colours</label>
+          <div class="colour-picks" id="f-avoid">{% for c, h in colours.items() %}<button class="cdot" data-c="{{c}}" title="{{c}}" style="background:{{h}}"></button>{% endfor %}</div></div>
+      </div>
+      <button class="primary" id="apply-filters">Show outfits</button>
+    </details>
+  </section>
+
+  <!-- live shopping search -->
+  <section class="card" id="step-live" hidden>
+    <h2><span class="num">★</span> Search real products online</h2>
+    <div class="ask">
+      <input id="live-q" placeholder="e.g. olive linen shirt, white sneakers">
+      <button class="primary" id="live-btn">Search</button>
+    </div>
+    {% if not live_enabled %}<p class="muted small">Live search is off. Add SERPAPI_KEY to .env and restart.</p>{% endif %}
+    <p class="muted small">Live Google Shopping results, sorted by how well the model thinks each one suits you. Tap one to try it on or open the shop.</p>
+    <div class="grid" id="live-results"></div>
+  </section>
+
+  <!-- STEP 4: results -->
+  <section id="results" hidden>
+    <div class="results-head"><h2>Outfits for you</h2><span class="muted small" id="results-meta"></span></div>
+    <div class="grid" id="outfits"></div>
+  </section>
+</main>
+
+<!-- Outfit detail -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <button class="close" id="close">×</button>
+    <div class="detail">
+      <div class="tryon">
+        <div class="tryon-box" id="tryon-box"><span class="muted">Try-on preview appears here</span></div>
+        <button class="primary" id="tryon-btn">Try it on</button>
+        {% if not tryon_enabled %}<p class="muted small">Try-on is off. Add RUNWARE_API_KEY to .env and restart. The garments are shown instead.</p>{% endif %}
+      </div>
+      <div class="detail-right">
+        <div class="score-line"><b id="d-score"></b> <span class="muted small" id="d-reasons"></span></div>
+        <div id="d-items"></div>
+        <div class="alts" id="alts" hidden>
+          <div class="alts-head"><b id="alts-title">Swap</b>
+            <input id="alt-search" placeholder="Search the catalog…">
+            <button class="btn-s" id="alt-live">Search online</button></div>
+          <div class="alt-row" id="alt-row"></div>
+        </div>
+        <div class="rate">
+          <span>Rate this outfit</span>
+          <div class="stars" id="stars">{% for i in range(1,6) %}<button data-r="{{i}}">★</button>{% endfor %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const SHAPES = {{ shapes|tojson }};
+const TRYON = {{ 'true' if tryon_enabled else 'false' }};
+const LIVE = {{ 'true' if live_enabled else 'false' }};
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

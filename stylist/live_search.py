@@ -1,0 +1,74 @@
+"""Live product search: real Google Shopping results through SerpApi (set SERPAPI_KEY in .env).
+
+We don't scrape Google directly: that breaks Google's terms and gets blocked by CAPTCHAs.
+SerpApi returns the same results as clean JSON. Each result is turned into a catalog-style item
+(colour/article guessed from its title) so it can be swapped into an outfit, rated, and tried on.
+"""
+import hashlib
+import os
+import re
+
+import requests
+
+from .articles import ARTICLES
+
+ENDPOINT = os.environ.get("SERPAPI_URL", "https://serpapi.com/search.json")
+
+ARTICLE_WORDS = [  # checked in order: more specific first
+    ("t-shirt", "tshirt"), ("tshirt", "tshirt"), ("tee", "tshirt"), ("polo", "polo"),
+    ("formal shirt", "formal_shirt"), ("shirt", "casual_shirt"), ("crop top", "crop_top"),
+    ("sweatshirt", "sweatshirt"), ("hoodie", "sweatshirt"), ("blazer", "blazer"), ("jacket", "blazer"),
+    ("anarkali", "anarkali"), ("kurta", "kurta"), ("kurti", "kurta"), ("jumpsuit", "jumpsuit"),
+    ("dress", "dress"), ("jeans", "jeans"), ("chino", "chinos"), ("trouser", "trousers"),
+    ("pants", "trousers"), ("jogger", "track_pants"), ("track", "track_pants"), ("shorts", "shorts"),
+    ("skirt", "skirt"), ("palazzo", "palazzo"), ("churidar", "churidar"), ("loafer", "loafers"),
+    ("heel", "heels"), ("sandal", "sandals"), ("mojari", "mojari"), ("sports shoe", "sports_shoes"),
+    ("running shoe", "sports_shoes"), ("sneaker", "sneakers"), ("formal shoe", "formal_shoes"),
+    ("shoe", "sneakers"), ("top", "blouse_top"),
+]
+COLOUR_WORDS = [("light blue", "light_blue"), ("sky blue", "light_blue"), ("navy", "navy"), ("off white", "cream"),
+                ("olive", "olive"), ("mustard", "mustard"), ("maroon", "maroon"), ("burgundy", "maroon"),
+                ("lavender", "lavender"), ("charcoal", "charcoal"), ("beige", "beige"), ("cream", "cream"),
+                ("khaki", "khaki"), ("teal", "teal"), ("rust", "rust"), ("black", "black"), ("white", "white"),
+                ("grey", "grey"), ("gray", "grey"), ("blue", "blue"), ("green", "green"), ("yellow", "yellow"),
+                ("orange", "orange"), ("red", "red"), ("pink", "pink"), ("purple", "purple"), ("brown", "brown")]
+
+
+def enabled():
+    return bool(os.environ.get("SERPAPI_KEY"))
+
+
+def _guess(title, words, default):
+    t = title.lower()
+    for w, v in words:
+        if re.search(r"\b" + re.escape(w), t):
+            return v
+    return default
+
+
+def to_item(r, gender):
+    title = r.get("title", "")
+    article = _guess(title, ARTICLE_WORDS, "casual_shirt")
+    meta = ARTICLES[article]
+    fit = next((f for f in meta["fits"] if f.replace("_", " ") in title.lower()), meta["fits"][0])
+    pattern = ("checks" if "check" in title.lower() else "vertical_stripes" if "stripe" in title.lower()
+               else "floral" if "floral" in title.lower() else "print" if "print" in title.lower() else "solid")
+    link = r.get("product_link") or r.get("link") or ""
+    iid = "w" + hashlib.md5((link or title).encode()).hexdigest()[:10]
+    return dict(id=iid, name=title, gender=gender, article=article, slot=meta["slot"],
+                colour=_guess(title, COLOUR_WORDS, "grey"), fit=fit, pattern=pattern,
+                occasions="|".join(meta["occasions"]), image=r.get("thumbnail", ""), source="live",
+                price=r.get("price", ""), store=r.get("source", ""), link=link)
+
+
+def search(query, gender, country="in", n=20):
+    if not enabled():
+        raise RuntimeError("Live search is off: add SERPAPI_KEY to .env and restart")
+    q = query if gender.lower() in query.lower() else f"{gender.lower()} {query}"
+    r = requests.get(ENDPOINT, timeout=25, params=dict(engine="google_shopping", q=q, gl=country, hl="en",
+                                                       api_key=os.environ["SERPAPI_KEY"]))
+    data = r.json()
+    if data.get("error"):
+        raise RuntimeError(data["error"])
+    results = data.get("shopping_results") or data.get("inline_shopping_results") or []
+    return [to_item(x, gender) for x in results[:n] if x.get("thumbnail")]

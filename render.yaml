@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-stylist
+    runtime: docker
+    plan: free
+    envVars:
+      - key: RUNWARE_API_KEY
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
+      - key: RUNWARE_MODEL
+        value: prunaai:p-image@try-on

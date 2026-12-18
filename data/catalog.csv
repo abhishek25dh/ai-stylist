@@ -1,0 +1,512 @@
+id,name,gender,article,slot,colour,fit,pattern,occasions,image,source
+s0001,Mustard Slim Fit Horizontal Stripes T-Shirt,Men,tshirt,top,mustard,slim,horizontal_stripes,college|date|gym,catalog/s0001.png,starter
+s0002,Beige Slim Fit T-Shirt,Men,tshirt,top,beige,slim,solid,college|date|gym,catalog/s0002.png,starter
+s0003,Lavender Slim Fit Horizontal Stripes T-Shirt,Men,tshirt,top,lavender,slim,horizontal_stripes,college|date|gym,catalog/s0003.png,starter
+s0004,Purple Slim Fit Print T-Shirt,Men,tshirt,top,purple,slim,print,college|date|gym,catalog/s0004.png,starter
+s0005,Light Blue Slim Fit T-Shirt,Men,tshirt,top,light_blue,slim,solid,college|date|gym,catalog/s0005.png,starter
+s0006,Rust T-Shirt,Men,tshirt,top,rust,regular,solid,college|date|gym,catalog/s0006.png,starter
+s0007,Teal Slim Fit Print T-Shirt,Men,tshirt,top,teal,slim,print,college|date|gym,catalog/s0007.png,starter
+s0008,Rust Slim Fit Print T-Shirt,Men,tshirt,top,rust,slim,print,college|date|gym,catalog/s0008.png,starter
+s0009,Charcoal Slim Fit Print T-Shirt,Men,tshirt,top,charcoal,slim,print,college|date|gym,catalog/s0009.png,starter
+s0010,Beige Relaxed Fit T-Shirt,Men,tshirt,top,beige,relaxed,solid,college|date|gym,catalog/s0010.png,starter
+s0011,Purple Relaxed Fit Horizontal Stripes T-Shirt,Men,tshirt,top,purple,relaxed,horizontal_stripes,college|date|gym,catalog/s0011.png,starter
+s0012,White Slim Fit T-Shirt,Men,tshirt,top,white,slim,solid,college|date|gym,catalog/s0012.png,starter
+s0013,Charcoal Relaxed Fit Horizontal Stripes T-Shirt,Men,tshirt,top,charcoal,relaxed,horizontal_stripes,college|date|gym,catalog/s0013.png,starter
+s0014,Lavender Relaxed Fit T-Shirt,Men,tshirt,top,lavender,relaxed,solid,college|date|gym,catalog/s0014.png,starter
+s0015,Charcoal Relaxed Fit Print T-Shirt,Women,tshirt,top,charcoal,relaxed,print,college|date|gym,catalog/s0015.png,starter
+s0016,Beige Slim Fit Horizontal Stripes T-Shirt,Women,tshirt,top,beige,slim,horizontal_stripes,college|date|gym,catalog/s0016.png,starter
+s0017,Grey Relaxed Fit T-Shirt,Women,tshirt,top,grey,relaxed,solid,college|date|gym,catalog/s0017.png,starter
+s0018,Brown Slim Fit Horizontal Stripes T-Shirt,Women,tshirt,top,brown,slim,horizontal_stripes,college|date|gym,catalog/s0018.png,starter
+s0019,Cream Relaxed Fit Horizontal Stripes T-Shirt,Women,tshirt,top,cream,relaxed,horizontal_stripes,college|date|gym,catalog/s0019.png,starter
+s0020,Mustard Print T-Shirt,Women,tshirt,top,mustard,regular,print,college|date|gym,catalog/s0020.png,starter
+s0021,Red Horizontal Stripes T-Shirt,Women,tshirt,top,red,regular,horizontal_stripes,college|date|gym,catalog/s0021.png,starter
+s0022,Teal Slim Fit Print T-Shirt,Women,tshirt,top,teal,slim,print,college|date|gym,catalog/s0022.png,starter
+s0023,Olive Relaxed Fit Horizontal Stripes T-Shirt,Women,tshirt,top,olive,relaxed,horizontal_stripes,college|date|gym,catalog/s0023.png,starter
+s0024,Mustard Relaxed Fit Horizontal Stripes T-Shirt,Women,tshirt,top,mustard,relaxed,horizontal_stripes,college|date|gym,catalog/s0024.png,starter
+s0025,Olive Relaxed Fit T-Shirt,Women,tshirt,top,olive,relaxed,solid,college|date|gym,catalog/s0025.png,starter
+s0026,Charcoal Relaxed Fit Horizontal Stripes T-Shirt,Women,tshirt,top,charcoal,relaxed,horizontal_stripes,college|date|gym,catalog/s0026.png,starter
+s0027,Blue T-Shirt,Women,tshirt,top,blue,regular,solid,college|date|gym,catalog/s0027.png,starter
+s0028,Maroon T-Shirt,Women,tshirt,top,maroon,regular,solid,college|date|gym,catalog/s0028.png,starter
+s0029,Cream Slim Fit Horizontal Stripes Polo T-Shirt,Men,polo,top,cream,slim,horizontal_stripes,college|date,catalog/s0029.png,starter
+s0030,Mustard Horizontal Stripes Polo T-Shirt,Men,polo,top,mustard,regular,horizontal_stripes,college|date,catalog/s0030.png,starter
+s0031,Purple Polo T-Shirt,Men,polo,top,purple,regular,solid,college|date,catalog/s0031.png,starter
+s0032,Grey Horizontal Stripes Polo T-Shirt,Men,polo,top,grey,regular,horizontal_stripes,college|date,catalog/s0032.png,starter
+s0033,Khaki Slim Fit Polo T-Shirt,Men,polo,top,khaki,slim,solid,college|date,catalog/s0033.png,starter
+s0034,Khaki Horizontal Stripes Polo T-Shirt,Men,polo,top,khaki,regular,horizontal_stripes,college|date,catalog/s0034.png,starter
+s0035,Olive Horizontal Stripes Polo T-Shirt,Men,polo,top,olive,regular,horizontal_stripes,college|date,catalog/s0035.png,starter
+s0036,Black Horizontal Stripes Polo T-Shirt,Men,polo,top,black,regular,horizontal_stripes,college|date,catalog/s0036.png,starter
+s0037,Blue Slim Fit Horizontal Stripes Polo T-Shirt,Men,polo,top,blue,slim,horizontal_stripes,college|date,catalog/s0037.png,starter
+s0038,White Slim Fit Horizontal Stripes Polo T-Shirt,Men,polo,top,white,slim,horizontal_stripes,college|date,catalog/s0038.png,starter
+s0039,Navy Slim Fit Horizontal Stripes Polo T-Shirt,Men,polo,top,navy,slim,horizontal_stripes,college|date,catalog/s0039.png,starter
+s0040,Orange Polo T-Shirt,Men,polo,top,orange,regular,solid,college|date,catalog/s0040.png,starter
+s0041,Blue Horizontal Stripes Polo T-Shirt,Men,polo,top,blue,regular,horizontal_stripes,college|date,catalog/s0041.png,starter
+s0042,Lavender Polo T-Shirt,Men,polo,top,lavender,regular,solid,college|date,catalog/s0042.png,starter
+s0043,Rust Relaxed Fit Print Casual Shirt,Men,casual_shirt,top,rust,relaxed,print,college|date|party,catalog/s0043.png,starter
+s0044,Khaki Print Casual Shirt,Men,casual_shirt,top,khaki,regular,print,college|date|party,catalog/s0044.png,starter
+s0045,Cream Checks Casual Shirt,Men,casual_shirt,top,cream,regular,checks,college|date|party,catalog/s0045.png,starter
+s0046,Navy Slim Fit Checks Casual Shirt,Men,casual_shirt,top,navy,slim,checks,college|date|party,catalog/s0046.png,starter
+s0047,Black Floral Casual Shirt,Men,casual_shirt,top,black,regular,floral,college|date|party,catalog/s0047.png,starter
+s0048,Blue Print Casual Shirt,Men,casual_shirt,top,blue,regular,print,college|date|party,catalog/s0048.png,starter
+s0049,Black Slim Fit Vertical Stripes Casual Shirt,Men,casual_shirt,top,black,slim,vertical_stripes,college|date|party,catalog/s0049.png,starter
+s0050,Lavender Floral Casual Shirt,Men,casual_shirt,top,lavender,regular,floral,college|date|party,catalog/s0050.png,starter
+s0051,Purple Checks Casual Shirt,Men,casual_shirt,top,purple,regular,checks,college|date|party,catalog/s0051.png,starter
+s0052,Khaki Relaxed Fit Floral Casual Shirt,Men,casual_shirt,top,khaki,relaxed,floral,college|date|party,catalog/s0052.png,starter
+s0053,Beige Relaxed Fit Casual Shirt,Men,casual_shirt,top,beige,relaxed,solid,college|date|party,catalog/s0053.png,starter
+s0054,Red Relaxed Fit Floral Casual Shirt,Men,casual_shirt,top,red,relaxed,floral,college|date|party,catalog/s0054.png,starter
+s0055,Orange Vertical Stripes Casual Shirt,Men,casual_shirt,top,orange,regular,vertical_stripes,college|date|party,catalog/s0055.png,starter
+s0056,Orange Slim Fit Vertical Stripes Casual Shirt,Men,casual_shirt,top,orange,slim,vertical_stripes,college|date|party,catalog/s0056.png,starter
+s0057,Beige Casual Shirt,Women,casual_shirt,top,beige,regular,solid,college|date|party,catalog/s0057.png,starter
+s0058,Light Blue Slim Fit Checks Casual Shirt,Women,casual_shirt,top,light_blue,slim,checks,college|date|party,catalog/s0058.png,starter
+s0059,Red Slim Fit Casual Shirt,Women,casual_shirt,top,red,slim,solid,college|date|party,catalog/s0059.png,starter
+s0060,Mustard Relaxed Fit Casual Shirt,Women,casual_shirt,top,mustard,relaxed,solid,college|date|party,catalog/s0060.png,starter
+s0061,Charcoal Slim Fit Floral Casual Shirt,Women,casual_shirt,top,charcoal,slim,floral,college|date|party,catalog/s0061.png,starter
+s0062,Navy Relaxed Fit Casual Shirt,Women,casual_shirt,top,navy,relaxed,solid,college|date|party,catalog/s0062.png,starter
+s0063,Yellow Relaxed Fit Casual Shirt,Women,casual_shirt,top,yellow,relaxed,solid,college|date|party,catalog/s0063.png,starter
+s0064,Grey Slim Fit Floral Casual Shirt,Women,casual_shirt,top,grey,slim,floral,college|date|party,catalog/s0064.png,starter
+s0065,Orange Slim Fit Print Casual Shirt,Women,casual_shirt,top,orange,slim,print,college|date|party,catalog/s0065.png,starter
+s0066,Yellow Relaxed Fit Print Casual Shirt,Women,casual_shirt,top,yellow,relaxed,print,college|date|party,catalog/s0066.png,starter
+s0067,Maroon Slim Fit Casual Shirt,Women,casual_shirt,top,maroon,slim,solid,college|date|party,catalog/s0067.png,starter
+s0068,Maroon Vertical Stripes Casual Shirt,Women,casual_shirt,top,maroon,regular,vertical_stripes,college|date|party,catalog/s0068.png,starter
+s0069,Maroon Casual Shirt,Women,casual_shirt,top,maroon,regular,solid,college|date|party,catalog/s0069.png,starter
+s0070,Navy Slim Fit Print Casual Shirt,Women,casual_shirt,top,navy,slim,print,college|date|party,catalog/s0070.png,starter
+s0071,Grey Checks Formal Shirt,Men,formal_shirt,top,grey,regular,checks,interview|wedding,catalog/s0071.png,starter
+s0072,Pink Slim Fit Formal Shirt,Men,formal_shirt,top,pink,slim,solid,interview|wedding,catalog/s0072.png,starter
+s0073,Cream Slim Fit Checks Formal Shirt,Men,formal_shirt,top,cream,slim,checks,interview|wedding,catalog/s0073.png,starter
+s0074,White Checks Formal Shirt,Men,formal_shirt,top,white,regular,checks,interview|wedding,catalog/s0074.png,starter
+s0075,Light Blue Checks Formal Shirt,Men,formal_shirt,top,light_blue,regular,checks,interview|wedding,catalog/s0075.png,starter
+s0076,Cream Slim Fit Vertical Stripes Formal Shirt,Men,formal_shirt,top,cream,slim,vertical_stripes,interview|wedding,catalog/s0076.png,starter
+s0077,Lavender Checks Formal Shirt,Men,formal_shirt,top,lavender,regular,checks,interview|wedding,catalog/s0077.png,starter
+s0078,Lavender Slim Fit Formal Shirt,Men,formal_shirt,top,lavender,slim,solid,interview|wedding,catalog/s0078.png,starter
+s0079,Navy Slim Fit Formal Shirt,Men,formal_shirt,top,navy,slim,solid,interview|wedding,catalog/s0079.png,starter
+s0080,Black Checks Formal Shirt,Men,formal_shirt,top,black,regular,checks,interview|wedding,catalog/s0080.png,starter
+s0081,White Slim Fit Vertical Stripes Formal Shirt,Men,formal_shirt,top,white,slim,vertical_stripes,interview|wedding,catalog/s0081.png,starter
+s0082,Black Formal Shirt,Men,formal_shirt,top,black,regular,solid,interview|wedding,catalog/s0082.png,starter
+s0083,Cream Checks Formal Shirt,Men,formal_shirt,top,cream,regular,checks,interview|wedding,catalog/s0083.png,starter
+s0084,Cream Formal Shirt,Men,formal_shirt,top,cream,regular,solid,interview|wedding,catalog/s0084.png,starter
+s0085,Lavender Slim Fit Formal Shirt,Women,formal_shirt,top,lavender,slim,solid,interview|wedding,catalog/s0085.png,starter
+s0086,Black Slim Fit Vertical Stripes Formal Shirt,Women,formal_shirt,top,black,slim,vertical_stripes,interview|wedding,catalog/s0086.png,starter
+s0087,Lavender Checks Formal Shirt,Women,formal_shirt,top,lavender,regular,checks,interview|wedding,catalog/s0087.png,starter
+s0088,White Checks Formal Shirt,Women,formal_shirt,top,white,regular,checks,interview|wedding,catalog/s0088.png,starter
+s0089,Cream Slim Fit Checks Formal Shirt,Women,formal_shirt,top,cream,slim,checks,interview|wedding,catalog/s0089.png,starter
+s0090,Light Blue Checks Formal Shirt,Women,formal_shirt,top,light_blue,regular,checks,interview|wedding,catalog/s0090.png,starter
+s0091,Lavender Formal Shirt,Women,formal_shirt,top,lavender,regular,solid,interview|wedding,catalog/s0091.png,starter
+s0092,Navy Formal Shirt,Women,formal_shirt,top,navy,regular,solid,interview|wedding,catalog/s0092.png,starter
+s0093,Navy Vertical Stripes Formal Shirt,Women,formal_shirt,top,navy,regular,vertical_stripes,interview|wedding,catalog/s0093.png,starter
+s0094,Light Blue Slim Fit Formal Shirt,Women,formal_shirt,top,light_blue,slim,solid,interview|wedding,catalog/s0094.png,starter
+s0095,Pink Slim Fit Formal Shirt,Women,formal_shirt,top,pink,slim,solid,interview|wedding,catalog/s0095.png,starter
+s0096,Black Slim Fit Checks Formal Shirt,Women,formal_shirt,top,black,slim,checks,interview|wedding,catalog/s0096.png,starter
+s0097,Black Formal Shirt,Women,formal_shirt,top,black,regular,solid,interview|wedding,catalog/s0097.png,starter
+s0098,Light Blue Slim Fit Vertical Stripes Formal Shirt,Women,formal_shirt,top,light_blue,slim,vertical_stripes,interview|wedding,catalog/s0098.png,starter
+s0099,Light Blue Top,Women,blouse_top,top,light_blue,regular,solid,college|date|party|interview,catalog/s0099.png,starter
+s0100,Green Print Top,Women,blouse_top,top,green,regular,print,college|date|party|interview,catalog/s0100.png,starter
+s0101,Pink Print Top,Women,blouse_top,top,pink,regular,print,college|date|party|interview,catalog/s0101.png,starter
+s0102,Green Slim Fit Vertical Stripes Top,Women,blouse_top,top,green,slim,vertical_stripes,college|date|party|interview,catalog/s0102.png,starter
+s0103,Navy Print Top,Women,blouse_top,top,navy,regular,print,college|date|party|interview,catalog/s0103.png,starter
+s0104,Red Slim Fit Vertical Stripes Top,Women,blouse_top,top,red,slim,vertical_stripes,college|date|party|interview,catalog/s0104.png,starter
+s0105,Pink Floral Top,Women,blouse_top,top,pink,regular,floral,college|date|party|interview,catalog/s0105.png,starter
+s0106,Pink Slim Fit Top,Women,blouse_top,top,pink,slim,solid,college|date|party|interview,catalog/s0106.png,starter
+s0107,Red Top,Women,blouse_top,top,red,regular,solid,college|date|party|interview,catalog/s0107.png,starter
+s0108,Navy Floral Top,Women,blouse_top,top,navy,regular,floral,college|date|party|interview,catalog/s0108.png,starter
+s0109,Maroon Slim Fit Top,Women,blouse_top,top,maroon,slim,solid,college|date|party|interview,catalog/s0109.png,starter
+s0110,Lavender Print Top,Women,blouse_top,top,lavender,regular,print,college|date|party|interview,catalog/s0110.png,starter
+s0111,Cream Slim Fit Vertical Stripes Top,Women,blouse_top,top,cream,slim,vertical_stripes,college|date|party|interview,catalog/s0111.png,starter
+s0112,Charcoal Slim Fit Top,Women,blouse_top,top,charcoal,slim,solid,college|date|party|interview,catalog/s0112.png,starter
+s0113,Teal Slim Fit Print Crop Top,Women,crop_top,top,teal,slim,print,college|party|date,catalog/s0113.png,starter
+s0114,White Slim Fit Horizontal Stripes Crop Top,Women,crop_top,top,white,slim,horizontal_stripes,college|party|date,catalog/s0114.png,starter
+s0115,Red Slim Fit Crop Top,Women,crop_top,top,red,slim,solid,college|party|date,catalog/s0115.png,starter
+s0116,Red Horizontal Stripes Crop Top,Women,crop_top,top,red,regular,horizontal_stripes,college|party|date,catalog/s0116.png,starter
+s0117,Pink Slim Fit Horizontal Stripes Crop Top,Women,crop_top,top,pink,slim,horizontal_stripes,college|party|date,catalog/s0117.png,starter
+s0118,Green Horizontal Stripes Crop Top,Women,crop_top,top,green,regular,horizontal_stripes,college|party|date,catalog/s0118.png,starter
+s0119,Lavender Horizontal Stripes Crop Top,Women,crop_top,top,lavender,regular,horizontal_stripes,college|party|date,catalog/s0119.png,starter
+s0120,Teal Horizontal Stripes Crop Top,Women,crop_top,top,teal,regular,horizontal_stripes,college|party|date,catalog/s0120.png,starter
+s0121,Light Blue Crop Top,Women,crop_top,top,light_blue,regular,solid,college|party|date,catalog/s0121.png,starter
+s0122,Rust Slim Fit Print Crop Top,Women,crop_top,top,rust,slim,print,college|party|date,catalog/s0122.png,starter
+s0123,Red Crop Top,Women,crop_top,top,red,regular,solid,college|party|date,catalog/s0123.png,starter
+s0124,Cream Slim Fit Print Crop Top,Women,crop_top,top,cream,slim,print,college|party|date,catalog/s0124.png,starter
+s0125,Grey Slim Fit Horizontal Stripes Crop Top,Women,crop_top,top,grey,slim,horizontal_stripes,college|party|date,catalog/s0125.png,starter
+s0126,Olive Slim Fit Crop Top,Women,crop_top,top,olive,slim,solid,college|party|date,catalog/s0126.png,starter
+s0127,Khaki A-Line Floral Kurta,Men,kurta,top,khaki,a_line,floral,wedding|college|date,catalog/s0127.png,starter
+s0128,Yellow Print Kurta,Men,kurta,top,yellow,regular,print,wedding|college|date,catalog/s0128.png,starter
+s0129,Navy Straight Fit Kurta,Men,kurta,top,navy,straight,solid,wedding|college|date,catalog/s0129.png,starter
+s0130,Charcoal Straight Fit Print Kurta,Men,kurta,top,charcoal,straight,print,wedding|college|date,catalog/s0130.png,starter
+s0131,Blue A-Line Kurta,Men,kurta,top,blue,a_line,solid,wedding|college|date,catalog/s0131.png,starter
+s0132,Blue A-Line Print Kurta,Men,kurta,top,blue,a_line,print,wedding|college|date,catalog/s0132.png,starter
+s0133,Pink Straight Fit Print Kurta,Men,kurta,top,pink,straight,print,wedding|college|date,catalog/s0133.png,starter
+s0134,Rust Print Kurta,Men,kurta,top,rust,regular,print,wedding|college|date,catalog/s0134.png,starter
+s0135,Mustard Floral Kurta,Men,kurta,top,mustard,regular,floral,wedding|college|date,catalog/s0135.png,starter
+s0136,Lavender Straight Fit Print Kurta,Men,kurta,top,lavender,straight,print,wedding|college|date,catalog/s0136.png,starter
+s0137,Khaki Print Kurta,Men,kurta,top,khaki,regular,print,wedding|college|date,catalog/s0137.png,starter
+s0138,Mustard A-Line Floral Kurta,Men,kurta,top,mustard,a_line,floral,wedding|college|date,catalog/s0138.png,starter
+s0139,Olive A-Line Kurta,Men,kurta,top,olive,a_line,solid,wedding|college|date,catalog/s0139.png,starter
+s0140,Charcoal Kurta,Men,kurta,top,charcoal,regular,solid,wedding|college|date,catalog/s0140.png,starter
+s0141,Grey Straight Fit Print Kurta,Women,kurta,top,grey,straight,print,wedding|college|date,catalog/s0141.png,starter
+s0142,White Print Kurta,Women,kurta,top,white,regular,print,wedding|college|date,catalog/s0142.png,starter
+s0143,Navy Straight Fit Floral Kurta,Women,kurta,top,navy,straight,floral,wedding|college|date,catalog/s0143.png,starter
+s0144,Green Straight Fit Kurta,Women,kurta,top,green,straight,solid,wedding|college|date,catalog/s0144.png,starter
+s0145,Lavender A-Line Floral Kurta,Women,kurta,top,lavender,a_line,floral,wedding|college|date,catalog/s0145.png,starter
+s0146,Maroon A-Line Print Kurta,Women,kurta,top,maroon,a_line,print,wedding|college|date,catalog/s0146.png,starter
+s0147,Grey Straight Fit Kurta,Women,kurta,top,grey,straight,solid,wedding|college|date,catalog/s0147.png,starter
+s0148,Khaki Print Kurta,Women,kurta,top,khaki,regular,print,wedding|college|date,catalog/s0148.png,starter
+s0149,Beige Print Kurta,Women,kurta,top,beige,regular,print,wedding|college|date,catalog/s0149.png,starter
+s0150,Grey A-Line Kurta,Women,kurta,top,grey,a_line,solid,wedding|college|date,catalog/s0150.png,starter
+s0151,Red Print Kurta,Women,kurta,top,red,regular,print,wedding|college|date,catalog/s0151.png,starter
+s0152,Lavender Straight Fit Print Kurta,Women,kurta,top,lavender,straight,print,wedding|college|date,catalog/s0152.png,starter
+s0153,Brown Kurta,Women,kurta,top,brown,regular,solid,wedding|college|date,catalog/s0153.png,starter
+s0154,Pink A-Line Kurta,Women,kurta,top,pink,a_line,solid,wedding|college|date,catalog/s0154.png,starter
+s0155,Charcoal Sweatshirt,Men,sweatshirt,top,charcoal,regular,solid,college|gym,catalog/s0155.png,starter
+s0156,White Sweatshirt,Men,sweatshirt,top,white,regular,solid,college|gym,catalog/s0156.png,starter
+s0157,Olive Relaxed Fit Sweatshirt,Men,sweatshirt,top,olive,relaxed,solid,college|gym,catalog/s0157.png,starter
+s0158,Green Relaxed Fit Sweatshirt,Men,sweatshirt,top,green,relaxed,solid,college|gym,catalog/s0158.png,starter
+s0159,Green Sweatshirt,Men,sweatshirt,top,green,regular,solid,college|gym,catalog/s0159.png,starter
+s0160,Black Sweatshirt,Men,sweatshirt,top,black,regular,solid,college|gym,catalog/s0160.png,starter
+s0161,Teal Relaxed Fit Sweatshirt,Men,sweatshirt,top,teal,relaxed,solid,college|gym,catalog/s0161.png,starter
+s0162,Cream Relaxed Fit Sweatshirt,Men,sweatshirt,top,cream,relaxed,solid,college|gym,catalog/s0162.png,starter
+s0163,Lavender Relaxed Fit Sweatshirt,Men,sweatshirt,top,lavender,relaxed,solid,college|gym,catalog/s0163.png,starter
+s0164,Khaki Sweatshirt,Men,sweatshirt,top,khaki,regular,solid,college|gym,catalog/s0164.png,starter
+s0165,Mustard Sweatshirt,Men,sweatshirt,top,mustard,regular,solid,college|gym,catalog/s0165.png,starter
+s0166,Orange Relaxed Fit Sweatshirt,Men,sweatshirt,top,orange,relaxed,solid,college|gym,catalog/s0166.png,starter
+s0167,Navy Sweatshirt,Men,sweatshirt,top,navy,regular,solid,college|gym,catalog/s0167.png,starter
+s0168,Beige Relaxed Fit Sweatshirt,Men,sweatshirt,top,beige,relaxed,solid,college|gym,catalog/s0168.png,starter
+s0169,Blue Sweatshirt,Women,sweatshirt,top,blue,regular,solid,college|gym,catalog/s0169.png,starter
+s0170,Cream Relaxed Fit Sweatshirt,Women,sweatshirt,top,cream,relaxed,solid,college|gym,catalog/s0170.png,starter
+s0171,Brown Sweatshirt,Women,sweatshirt,top,brown,regular,solid,college|gym,catalog/s0171.png,starter
+s0172,White Relaxed Fit Sweatshirt,Women,sweatshirt,top,white,relaxed,solid,college|gym,catalog/s0172.png,starter
+s0173,Blue Relaxed Fit Sweatshirt,Women,sweatshirt,top,blue,relaxed,solid,college|gym,catalog/s0173.png,starter
+s0174,Black Relaxed Fit Sweatshirt,Women,sweatshirt,top,black,relaxed,solid,college|gym,catalog/s0174.png,starter
+s0175,Mustard Relaxed Fit Sweatshirt,Women,sweatshirt,top,mustard,relaxed,solid,college|gym,catalog/s0175.png,starter
+s0176,Yellow Sweatshirt,Women,sweatshirt,top,yellow,regular,solid,college|gym,catalog/s0176.png,starter
+s0177,Maroon Relaxed Fit Sweatshirt,Women,sweatshirt,top,maroon,relaxed,solid,college|gym,catalog/s0177.png,starter
+s0178,Teal Sweatshirt,Women,sweatshirt,top,teal,regular,solid,college|gym,catalog/s0178.png,starter
+s0179,Green Sweatshirt,Women,sweatshirt,top,green,regular,solid,college|gym,catalog/s0179.png,starter
+s0180,Orange Sweatshirt,Women,sweatshirt,top,orange,regular,solid,college|gym,catalog/s0180.png,starter
+s0181,Beige Sweatshirt,Women,sweatshirt,top,beige,regular,solid,college|gym,catalog/s0181.png,starter
+s0182,Purple Sweatshirt,Women,sweatshirt,top,purple,regular,solid,college|gym,catalog/s0182.png,starter
+s0183,Mustard Sports T-Shirt,Men,sports_tee,top,mustard,regular,solid,gym,catalog/s0183.png,starter
+s0184,Olive Slim Fit Sports T-Shirt,Men,sports_tee,top,olive,slim,solid,gym,catalog/s0184.png,starter
+s0185,Khaki Sports T-Shirt,Men,sports_tee,top,khaki,regular,solid,gym,catalog/s0185.png,starter
+s0186,Pink Slim Fit Sports T-Shirt,Men,sports_tee,top,pink,slim,solid,gym,catalog/s0186.png,starter
+s0187,Grey Slim Fit Sports T-Shirt,Men,sports_tee,top,grey,slim,solid,gym,catalog/s0187.png,starter
+s0188,Navy Sports T-Shirt,Men,sports_tee,top,navy,regular,solid,gym,catalog/s0188.png,starter
+s0189,Orange Sports T-Shirt,Men,sports_tee,top,orange,regular,solid,gym,catalog/s0189.png,starter
+s0190,Beige Slim Fit Sports T-Shirt,Men,sports_tee,top,beige,slim,solid,gym,catalog/s0190.png,starter
+s0191,Maroon Sports T-Shirt,Men,sports_tee,top,maroon,regular,solid,gym,catalog/s0191.png,starter
+s0192,Red Slim Fit Sports T-Shirt,Men,sports_tee,top,red,slim,solid,gym,catalog/s0192.png,starter
+s0193,Cream Slim Fit Sports T-Shirt,Men,sports_tee,top,cream,slim,solid,gym,catalog/s0193.png,starter
+s0194,Green Slim Fit Sports T-Shirt,Men,sports_tee,top,green,slim,solid,gym,catalog/s0194.png,starter
+s0195,Teal Slim Fit Sports T-Shirt,Men,sports_tee,top,teal,slim,solid,gym,catalog/s0195.png,starter
+s0196,Beige Sports T-Shirt,Men,sports_tee,top,beige,regular,solid,gym,catalog/s0196.png,starter
+s0197,Orange Slim Fit Sports T-Shirt,Women,sports_tee,top,orange,slim,solid,gym,catalog/s0197.png,starter
+s0198,Cream Sports T-Shirt,Women,sports_tee,top,cream,regular,solid,gym,catalog/s0198.png,starter
+s0199,Brown Slim Fit Sports T-Shirt,Women,sports_tee,top,brown,slim,solid,gym,catalog/s0199.png,starter
+s0200,Green Sports T-Shirt,Women,sports_tee,top,green,regular,solid,gym,catalog/s0200.png,starter
+s0201,Black Sports T-Shirt,Women,sports_tee,top,black,regular,solid,gym,catalog/s0201.png,starter
+s0202,Maroon Sports T-Shirt,Women,sports_tee,top,maroon,regular,solid,gym,catalog/s0202.png,starter
+s0203,Khaki Slim Fit Sports T-Shirt,Women,sports_tee,top,khaki,slim,solid,gym,catalog/s0203.png,starter
+s0204,Olive Sports T-Shirt,Women,sports_tee,top,olive,regular,solid,gym,catalog/s0204.png,starter
+s0205,Red Sports T-Shirt,Women,sports_tee,top,red,regular,solid,gym,catalog/s0205.png,starter
+s0206,Lavender Slim Fit Sports T-Shirt,Women,sports_tee,top,lavender,slim,solid,gym,catalog/s0206.png,starter
+s0207,Grey Sports T-Shirt,Women,sports_tee,top,grey,regular,solid,gym,catalog/s0207.png,starter
+s0208,Pink Sports T-Shirt,Women,sports_tee,top,pink,regular,solid,gym,catalog/s0208.png,starter
+s0209,Grey Slim Fit Sports T-Shirt,Women,sports_tee,top,grey,slim,solid,gym,catalog/s0209.png,starter
+s0210,Navy Sports T-Shirt,Women,sports_tee,top,navy,regular,solid,gym,catalog/s0210.png,starter
+s0211,Maroon Slim Fit Blazer,Men,blazer,top,maroon,slim,solid,interview|party|wedding,catalog/s0211.png,starter
+s0212,Brown Blazer,Men,blazer,top,brown,regular,solid,interview|party|wedding,catalog/s0212.png,starter
+s0213,Charcoal Slim Fit Blazer,Men,blazer,top,charcoal,slim,solid,interview|party|wedding,catalog/s0213.png,starter
+s0214,Charcoal Blazer,Men,blazer,top,charcoal,regular,solid,interview|party|wedding,catalog/s0214.png,starter
+s0215,Olive Blazer,Men,blazer,top,olive,regular,solid,interview|party|wedding,catalog/s0215.png,starter
+s0216,Maroon Blazer,Men,blazer,top,maroon,regular,solid,interview|party|wedding,catalog/s0216.png,starter
+s0217,Grey Slim Fit Blazer,Men,blazer,top,grey,slim,solid,interview|party|wedding,catalog/s0217.png,starter
+s0218,Beige Blazer,Men,blazer,top,beige,regular,solid,interview|party|wedding,catalog/s0218.png,starter
+s0219,Navy Blazer,Men,blazer,top,navy,regular,solid,interview|party|wedding,catalog/s0219.png,starter
+s0220,Grey Blazer,Men,blazer,top,grey,regular,solid,interview|party|wedding,catalog/s0220.png,starter
+s0221,Olive Slim Fit Blazer,Men,blazer,top,olive,slim,solid,interview|party|wedding,catalog/s0221.png,starter
+s0222,Black Blazer,Men,blazer,top,black,regular,solid,interview|party|wedding,catalog/s0222.png,starter
+s0223,Black Blazer,Women,blazer,top,black,regular,solid,interview|party|wedding,catalog/s0223.png,starter
+s0224,Brown Slim Fit Blazer,Women,blazer,top,brown,slim,solid,interview|party|wedding,catalog/s0224.png,starter
+s0225,Grey Slim Fit Blazer,Women,blazer,top,grey,slim,solid,interview|party|wedding,catalog/s0225.png,starter
+s0226,Navy Slim Fit Blazer,Women,blazer,top,navy,slim,solid,interview|party|wedding,catalog/s0226.png,starter
+s0227,Charcoal Blazer,Women,blazer,top,charcoal,regular,solid,interview|party|wedding,catalog/s0227.png,starter
+s0228,Black Slim Fit Blazer,Women,blazer,top,black,slim,solid,interview|party|wedding,catalog/s0228.png,starter
+s0229,Beige Slim Fit Blazer,Women,blazer,top,beige,slim,solid,interview|party|wedding,catalog/s0229.png,starter
+s0230,Navy Blazer,Women,blazer,top,navy,regular,solid,interview|party|wedding,catalog/s0230.png,starter
+s0231,Beige Blazer,Women,blazer,top,beige,regular,solid,interview|party|wedding,catalog/s0231.png,starter
+s0232,Brown Blazer,Women,blazer,top,brown,regular,solid,interview|party|wedding,catalog/s0232.png,starter
+s0233,Maroon Slim Fit Blazer,Women,blazer,top,maroon,slim,solid,interview|party|wedding,catalog/s0233.png,starter
+s0234,Maroon Blazer,Women,blazer,top,maroon,regular,solid,interview|party|wedding,catalog/s0234.png,starter
+s0235,Grey Blazer,Women,blazer,top,grey,regular,solid,interview|party|wedding,catalog/s0235.png,starter
+s0236,Charcoal Slim Fit Blazer,Women,blazer,top,charcoal,slim,solid,interview|party|wedding,catalog/s0236.png,starter
+s0237,Light Blue Skinny Fit Jeans,Men,jeans,bottom,light_blue,skinny,solid,college|date|party,catalog/s0237.png,starter
+s0238,Blue Relaxed Fit Jeans,Men,jeans,bottom,blue,relaxed,solid,college|date|party,catalog/s0238.png,starter
+s0239,Navy Wide-Leg Jeans,Men,jeans,bottom,navy,wide_leg,solid,college|date|party,catalog/s0239.png,starter
+s0240,White Straight Fit Jeans,Men,jeans,bottom,white,straight,solid,college|date|party,catalog/s0240.png,starter
+s0241,Blue Slim Fit Jeans,Men,jeans,bottom,blue,slim,solid,college|date|party,catalog/s0241.png,starter
+s0242,Navy Slim Fit Jeans,Men,jeans,bottom,navy,slim,solid,college|date|party,catalog/s0242.png,starter
+s0243,Blue Straight Fit Jeans,Men,jeans,bottom,blue,straight,solid,college|date|party,catalog/s0243.png,starter
+s0244,Black Straight Fit Jeans,Men,jeans,bottom,black,straight,solid,college|date|party,catalog/s0244.png,starter
+s0245,Navy Skinny Fit Jeans,Men,jeans,bottom,navy,skinny,solid,college|date|party,catalog/s0245.png,starter
+s0246,Black Wide-Leg Jeans,Men,jeans,bottom,black,wide_leg,solid,college|date|party,catalog/s0246.png,starter
+s0247,Grey Slim Fit Jeans,Men,jeans,bottom,grey,slim,solid,college|date|party,catalog/s0247.png,starter
+s0248,Blue Skinny Fit Jeans,Men,jeans,bottom,blue,skinny,solid,college|date|party,catalog/s0248.png,starter
+s0249,Navy Straight Fit Jeans,Men,jeans,bottom,navy,straight,solid,college|date|party,catalog/s0249.png,starter
+s0250,White Wide-Leg Jeans,Men,jeans,bottom,white,wide_leg,solid,college|date|party,catalog/s0250.png,starter
+s0251,White Wide-Leg Jeans,Women,jeans,bottom,white,wide_leg,solid,college|date|party,catalog/s0251.png,starter
+s0252,Light Blue Skinny Fit Jeans,Women,jeans,bottom,light_blue,skinny,solid,college|date|party,catalog/s0252.png,starter
+s0253,Blue Skinny Fit Jeans,Women,jeans,bottom,blue,skinny,solid,college|date|party,catalog/s0253.png,starter
+s0254,Navy Skinny Fit Jeans,Women,jeans,bottom,navy,skinny,solid,college|date|party,catalog/s0254.png,starter
+s0255,Black Straight Fit Jeans,Women,jeans,bottom,black,straight,solid,college|date|party,catalog/s0255.png,starter
+s0256,Grey Skinny Fit Jeans,Women,jeans,bottom,grey,skinny,solid,college|date|party,catalog/s0256.png,starter
+s0257,White Straight Fit Jeans,Women,jeans,bottom,white,straight,solid,college|date|party,catalog/s0257.png,starter
+s0258,Black Skinny Fit Jeans,Women,jeans,bottom,black,skinny,solid,college|date|party,catalog/s0258.png,starter
+s0259,Blue Slim Fit Jeans,Women,jeans,bottom,blue,slim,solid,college|date|party,catalog/s0259.png,starter
+s0260,Light Blue Wide-Leg Jeans,Women,jeans,bottom,light_blue,wide_leg,solid,college|date|party,catalog/s0260.png,starter
+s0261,Black Wide-Leg Jeans,Women,jeans,bottom,black,wide_leg,solid,college|date|party,catalog/s0261.png,starter
+s0262,Navy Wide-Leg Jeans,Women,jeans,bottom,navy,wide_leg,solid,college|date|party,catalog/s0262.png,starter
+s0263,Blue Straight Fit Jeans,Women,jeans,bottom,blue,straight,solid,college|date|party,catalog/s0263.png,starter
+s0264,Grey Slim Fit Jeans,Women,jeans,bottom,grey,slim,solid,college|date|party,catalog/s0264.png,starter
+s0265,Brown Straight Fit Chinos,Men,chinos,bottom,brown,straight,solid,college|date|interview,catalog/s0265.png,starter
+s0266,Beige Chinos,Men,chinos,bottom,beige,regular,solid,college|date|interview,catalog/s0266.png,starter
+s0267,Cream Slim Fit Chinos,Men,chinos,bottom,cream,slim,solid,college|date|interview,catalog/s0267.png,starter
+s0268,Grey Chinos,Men,chinos,bottom,grey,regular,solid,college|date|interview,catalog/s0268.png,starter
+s0269,Olive Straight Fit Chinos,Men,chinos,bottom,olive,straight,solid,college|date|interview,catalog/s0269.png,starter
+s0270,Beige Straight Fit Chinos,Men,chinos,bottom,beige,straight,solid,college|date|interview,catalog/s0270.png,starter
+s0271,Navy Slim Fit Chinos,Men,chinos,bottom,navy,slim,solid,college|date|interview,catalog/s0271.png,starter
+s0272,Olive Slim Fit Chinos,Men,chinos,bottom,olive,slim,solid,college|date|interview,catalog/s0272.png,starter
+s0273,Cream Straight Fit Chinos,Men,chinos,bottom,cream,straight,solid,college|date|interview,catalog/s0273.png,starter
+s0274,Black Chinos,Men,chinos,bottom,black,regular,solid,college|date|interview,catalog/s0274.png,starter
+s0275,Navy Straight Fit Chinos,Men,chinos,bottom,navy,straight,solid,college|date|interview,catalog/s0275.png,starter
+s0276,Brown Slim Fit Chinos,Men,chinos,bottom,brown,slim,solid,college|date|interview,catalog/s0276.png,starter
+s0277,Black Slim Fit Chinos,Men,chinos,bottom,black,slim,solid,college|date|interview,catalog/s0277.png,starter
+s0278,Khaki Slim Fit Chinos,Men,chinos,bottom,khaki,slim,solid,college|date|interview,catalog/s0278.png,starter
+s0279,Grey Slim Fit Chinos,Women,chinos,bottom,grey,slim,solid,college|date|interview,catalog/s0279.png,starter
+s0280,Brown Slim Fit Chinos,Women,chinos,bottom,brown,slim,solid,college|date|interview,catalog/s0280.png,starter
+s0281,Navy Slim Fit Chinos,Women,chinos,bottom,navy,slim,solid,college|date|interview,catalog/s0281.png,starter
+s0282,Navy Chinos,Women,chinos,bottom,navy,regular,solid,college|date|interview,catalog/s0282.png,starter
+s0283,Beige Straight Fit Chinos,Women,chinos,bottom,beige,straight,solid,college|date|interview,catalog/s0283.png,starter
+s0284,Grey Chinos,Women,chinos,bottom,grey,regular,solid,college|date|interview,catalog/s0284.png,starter
+s0285,Khaki Slim Fit Chinos,Women,chinos,bottom,khaki,slim,solid,college|date|interview,catalog/s0285.png,starter
+s0286,Navy Straight Fit Chinos,Women,chinos,bottom,navy,straight,solid,college|date|interview,catalog/s0286.png,starter
+s0287,Cream Chinos,Women,chinos,bottom,cream,regular,solid,college|date|interview,catalog/s0287.png,starter
+s0288,Olive Chinos,Women,chinos,bottom,olive,regular,solid,college|date|interview,catalog/s0288.png,starter
+s0289,Beige Slim Fit Chinos,Women,chinos,bottom,beige,slim,solid,college|date|interview,catalog/s0289.png,starter
+s0290,Beige Chinos,Women,chinos,bottom,beige,regular,solid,college|date|interview,catalog/s0290.png,starter
+s0291,Cream Straight Fit Chinos,Women,chinos,bottom,cream,straight,solid,college|date|interview,catalog/s0291.png,starter
+s0292,Cream Slim Fit Chinos,Women,chinos,bottom,cream,slim,solid,college|date|interview,catalog/s0292.png,starter
+s0293,Cream Straight Fit Trousers,Men,trousers,bottom,cream,straight,solid,interview|wedding|party|date,catalog/s0293.png,starter
+s0294,Black Straight Fit Trousers,Men,trousers,bottom,black,straight,solid,interview|wedding|party|date,catalog/s0294.png,starter
+s0295,Brown Wide-Leg Trousers,Men,trousers,bottom,brown,wide_leg,solid,interview|wedding|party|date,catalog/s0295.png,starter
+s0296,Grey Slim Fit Trousers,Men,trousers,bottom,grey,slim,solid,interview|wedding|party|date,catalog/s0296.png,starter
+s0297,Navy Straight Fit Trousers,Men,trousers,bottom,navy,straight,solid,interview|wedding|party|date,catalog/s0297.png,starter
+s0298,Charcoal Straight Fit Trousers,Men,trousers,bottom,charcoal,straight,solid,interview|wedding|party|date,catalog/s0298.png,starter
+s0299,Olive Slim Fit Trousers,Men,trousers,bottom,olive,slim,solid,interview|wedding|party|date,catalog/s0299.png,starter
+s0300,Black Slim Fit Trousers,Men,trousers,bottom,black,slim,solid,interview|wedding|party|date,catalog/s0300.png,starter
+s0301,Brown Slim Fit Trousers,Men,trousers,bottom,brown,slim,solid,interview|wedding|party|date,catalog/s0301.png,starter
+s0302,Navy Slim Fit Trousers,Men,trousers,bottom,navy,slim,solid,interview|wedding|party|date,catalog/s0302.png,starter
+s0303,Beige Slim Fit Trousers,Men,trousers,bottom,beige,slim,solid,interview|wedding|party|date,catalog/s0303.png,starter
+s0304,Charcoal Slim Fit Trousers,Men,trousers,bottom,charcoal,slim,solid,interview|wedding|party|date,catalog/s0304.png,starter
+s0305,Cream Slim Fit Trousers,Men,trousers,bottom,cream,slim,solid,interview|wedding|party|date,catalog/s0305.png,starter
+s0306,Charcoal Wide-Leg Trousers,Men,trousers,bottom,charcoal,wide_leg,solid,interview|wedding|party|date,catalog/s0306.png,starter
+s0307,Grey Wide-Leg Trousers,Women,trousers,bottom,grey,wide_leg,solid,interview|wedding|party|date,catalog/s0307.png,starter
+s0308,Grey Straight Fit Trousers,Women,trousers,bottom,grey,straight,solid,interview|wedding|party|date,catalog/s0308.png,starter
+s0309,Grey Slim Fit Trousers,Women,trousers,bottom,grey,slim,solid,interview|wedding|party|date,catalog/s0309.png,starter
+s0310,Navy Straight Fit Trousers,Women,trousers,bottom,navy,straight,solid,interview|wedding|party|date,catalog/s0310.png,starter
+s0311,Charcoal Slim Fit Trousers,Women,trousers,bottom,charcoal,slim,solid,interview|wedding|party|date,catalog/s0311.png,starter
+s0312,Cream Slim Fit Trousers,Women,trousers,bottom,cream,slim,solid,interview|wedding|party|date,catalog/s0312.png,starter
+s0313,Olive Wide-Leg Trousers,Women,trousers,bottom,olive,wide_leg,solid,interview|wedding|party|date,catalog/s0313.png,starter
+s0314,Brown Straight Fit Trousers,Women,trousers,bottom,brown,straight,solid,interview|wedding|party|date,catalog/s0314.png,starter
+s0315,Navy Slim Fit Trousers,Women,trousers,bottom,navy,slim,solid,interview|wedding|party|date,catalog/s0315.png,starter
+s0316,Olive Straight Fit Trousers,Women,trousers,bottom,olive,straight,solid,interview|wedding|party|date,catalog/s0316.png,starter
+s0317,Cream Straight Fit Trousers,Women,trousers,bottom,cream,straight,solid,interview|wedding|party|date,catalog/s0317.png,starter
+s0318,Charcoal Straight Fit Trousers,Women,trousers,bottom,charcoal,straight,solid,interview|wedding|party|date,catalog/s0318.png,starter
+s0319,Black Wide-Leg Trousers,Women,trousers,bottom,black,wide_leg,solid,interview|wedding|party|date,catalog/s0319.png,starter
+s0320,Charcoal Wide-Leg Trousers,Women,trousers,bottom,charcoal,wide_leg,solid,interview|wedding|party|date,catalog/s0320.png,starter
+s0321,Pink Shorts,Men,shorts,bottom,pink,regular,solid,college|gym,catalog/s0321.png,starter
+s0322,Pink Relaxed Fit Shorts,Men,shorts,bottom,pink,relaxed,solid,college|gym,catalog/s0322.png,starter
+s0323,Black Shorts,Men,shorts,bottom,black,regular,solid,college|gym,catalog/s0323.png,starter
+s0324,Light Blue Shorts,Men,shorts,bottom,light_blue,regular,solid,college|gym,catalog/s0324.png,starter
+s0325,Olive Shorts,Men,shorts,bottom,olive,regular,solid,college|gym,catalog/s0325.png,starter
+s0326,Grey Relaxed Fit Shorts,Men,shorts,bottom,grey,relaxed,solid,college|gym,catalog/s0326.png,starter
+s0327,Blue Relaxed Fit Shorts,Men,shorts,bottom,blue,relaxed,solid,college|gym,catalog/s0327.png,starter
+s0328,Red Shorts,Men,shorts,bottom,red,regular,solid,college|gym,catalog/s0328.png,starter
+s0329,Purple Relaxed Fit Shorts,Men,shorts,bottom,purple,relaxed,solid,college|gym,catalog/s0329.png,starter
+s0330,Mustard Relaxed Fit Shorts,Men,shorts,bottom,mustard,relaxed,solid,college|gym,catalog/s0330.png,starter
+s0331,Orange Shorts,Men,shorts,bottom,orange,regular,solid,college|gym,catalog/s0331.png,starter
+s0332,Charcoal Shorts,Men,shorts,bottom,charcoal,regular,solid,college|gym,catalog/s0332.png,starter
+s0333,Lavender Relaxed Fit Shorts,Men,shorts,bottom,lavender,relaxed,solid,college|gym,catalog/s0333.png,starter
+s0334,Green Relaxed Fit Shorts,Men,shorts,bottom,green,relaxed,solid,college|gym,catalog/s0334.png,starter
+s0335,Purple Shorts,Women,shorts,bottom,purple,regular,solid,college|gym,catalog/s0335.png,starter
+s0336,Mustard Shorts,Women,shorts,bottom,mustard,regular,solid,college|gym,catalog/s0336.png,starter
+s0337,Teal Shorts,Women,shorts,bottom,teal,regular,solid,college|gym,catalog/s0337.png,starter
+s0338,Olive Relaxed Fit Shorts,Women,shorts,bottom,olive,relaxed,solid,college|gym,catalog/s0338.png,starter
+s0339,Beige Relaxed Fit Shorts,Women,shorts,bottom,beige,relaxed,solid,college|gym,catalog/s0339.png,starter
+s0340,White Shorts,Women,shorts,bottom,white,regular,solid,college|gym,catalog/s0340.png,starter
+s0341,Pink Relaxed Fit Shorts,Women,shorts,bottom,pink,relaxed,solid,college|gym,catalog/s0341.png,starter
+s0342,Navy Relaxed Fit Shorts,Women,shorts,bottom,navy,relaxed,solid,college|gym,catalog/s0342.png,starter
+s0343,Brown Shorts,Women,shorts,bottom,brown,regular,solid,college|gym,catalog/s0343.png,starter
+s0344,Olive Shorts,Women,shorts,bottom,olive,regular,solid,college|gym,catalog/s0344.png,starter
+s0345,Lavender Shorts,Women,shorts,bottom,lavender,regular,solid,college|gym,catalog/s0345.png,starter
+s0346,Purple Relaxed Fit Shorts,Women,shorts,bottom,purple,relaxed,solid,college|gym,catalog/s0346.png,starter
+s0347,Light Blue Relaxed Fit Shorts,Women,shorts,bottom,light_blue,relaxed,solid,college|gym,catalog/s0347.png,starter
+s0348,Blue Shorts,Women,shorts,bottom,blue,regular,solid,college|gym,catalog/s0348.png,starter
+s0349,Navy Slim Fit Track Pants,Men,track_pants,bottom,navy,slim,solid,gym,catalog/s0349.png,starter
+s0350,Charcoal Track Pants,Men,track_pants,bottom,charcoal,regular,solid,gym,catalog/s0350.png,starter
+s0351,Charcoal Relaxed Fit Track Pants,Men,track_pants,bottom,charcoal,relaxed,solid,gym,catalog/s0351.png,starter
+s0352,Black Slim Fit Track Pants,Men,track_pants,bottom,black,slim,solid,gym,catalog/s0352.png,starter
+s0353,Olive Slim Fit Track Pants,Men,track_pants,bottom,olive,slim,solid,gym,catalog/s0353.png,starter
+s0354,Navy Track Pants,Men,track_pants,bottom,navy,regular,solid,gym,catalog/s0354.png,starter
+s0355,Black Track Pants,Men,track_pants,bottom,black,regular,solid,gym,catalog/s0355.png,starter
+s0356,Navy Relaxed Fit Track Pants,Men,track_pants,bottom,navy,relaxed,solid,gym,catalog/s0356.png,starter
+s0357,Olive Track Pants,Men,track_pants,bottom,olive,regular,solid,gym,catalog/s0357.png,starter
+s0358,Black Relaxed Fit Track Pants,Men,track_pants,bottom,black,relaxed,solid,gym,catalog/s0358.png,starter
+s0359,Charcoal Slim Fit Track Pants,Men,track_pants,bottom,charcoal,slim,solid,gym,catalog/s0359.png,starter
+s0360,Grey Track Pants,Men,track_pants,bottom,grey,regular,solid,gym,catalog/s0360.png,starter
+s0361,Olive Relaxed Fit Track Pants,Men,track_pants,bottom,olive,relaxed,solid,gym,catalog/s0361.png,starter
+s0362,Charcoal Track Pants,Women,track_pants,bottom,charcoal,regular,solid,gym,catalog/s0362.png,starter
+s0363,Navy Track Pants,Women,track_pants,bottom,navy,regular,solid,gym,catalog/s0363.png,starter
+s0364,Black Track Pants,Women,track_pants,bottom,black,regular,solid,gym,catalog/s0364.png,starter
+s0365,Grey Relaxed Fit Track Pants,Women,track_pants,bottom,grey,relaxed,solid,gym,catalog/s0365.png,starter
+s0366,Charcoal Relaxed Fit Track Pants,Women,track_pants,bottom,charcoal,relaxed,solid,gym,catalog/s0366.png,starter
+s0367,Black Slim Fit Track Pants,Women,track_pants,bottom,black,slim,solid,gym,catalog/s0367.png,starter
+s0368,Grey Slim Fit Track Pants,Women,track_pants,bottom,grey,slim,solid,gym,catalog/s0368.png,starter
+s0369,Olive Track Pants,Women,track_pants,bottom,olive,regular,solid,gym,catalog/s0369.png,starter
+s0370,Charcoal Slim Fit Track Pants,Women,track_pants,bottom,charcoal,slim,solid,gym,catalog/s0370.png,starter
+s0371,Olive Slim Fit Track Pants,Women,track_pants,bottom,olive,slim,solid,gym,catalog/s0371.png,starter
+s0372,Navy Relaxed Fit Track Pants,Women,track_pants,bottom,navy,relaxed,solid,gym,catalog/s0372.png,starter
+s0373,Olive Relaxed Fit Track Pants,Women,track_pants,bottom,olive,relaxed,solid,gym,catalog/s0373.png,starter
+s0374,Grey Track Pants,Women,track_pants,bottom,grey,regular,solid,gym,catalog/s0374.png,starter
+s0375,Black Relaxed Fit Track Pants,Women,track_pants,bottom,black,relaxed,solid,gym,catalog/s0375.png,starter
+s0376,Beige Bodycon Print Skirt,Women,skirt,bottom,beige,bodycon,print,college|party|date,catalog/s0376.png,starter
+s0377,Charcoal Bodycon Checks Skirt,Women,skirt,bottom,charcoal,bodycon,checks,college|party|date,catalog/s0377.png,starter
+s0378,Grey Bodycon Skirt,Women,skirt,bottom,grey,bodycon,solid,college|party|date,catalog/s0378.png,starter
+s0379,Yellow A-Line Print Skirt,Women,skirt,bottom,yellow,a_line,print,college|party|date,catalog/s0379.png,starter
+s0380,Green Bodycon Floral Skirt,Women,skirt,bottom,green,bodycon,floral,college|party|date,catalog/s0380.png,starter
+s0381,Orange Flared Floral Skirt,Women,skirt,bottom,orange,flared,floral,college|party|date,catalog/s0381.png,starter
+s0382,Red A-Line Skirt,Women,skirt,bottom,red,a_line,solid,college|party|date,catalog/s0382.png,starter
+s0383,Yellow Flared Print Skirt,Women,skirt,bottom,yellow,flared,print,college|party|date,catalog/s0383.png,starter
+s0384,Pink A-Line Checks Skirt,Women,skirt,bottom,pink,a_line,checks,college|party|date,catalog/s0384.png,starter
+s0385,Cream Flared Print Skirt,Women,skirt,bottom,cream,flared,print,college|party|date,catalog/s0385.png,starter
+s0386,Blue Bodycon Checks Skirt,Women,skirt,bottom,blue,bodycon,checks,college|party|date,catalog/s0386.png,starter
+s0387,Khaki Bodycon Floral Skirt,Women,skirt,bottom,khaki,bodycon,floral,college|party|date,catalog/s0387.png,starter
+s0388,Navy Bodycon Checks Skirt,Women,skirt,bottom,navy,bodycon,checks,college|party|date,catalog/s0388.png,starter
+s0389,Beige Flared Floral Skirt,Women,skirt,bottom,beige,flared,floral,college|party|date,catalog/s0389.png,starter
+s0390,Pink Wide-Leg Palazzo,Women,palazzo,bottom,pink,wide_leg,solid,wedding|college,catalog/s0390.png,starter
+s0391,Olive Wide-Leg Palazzo,Women,palazzo,bottom,olive,wide_leg,solid,wedding|college,catalog/s0391.png,starter
+s0392,Teal Wide-Leg Palazzo,Women,palazzo,bottom,teal,wide_leg,solid,wedding|college,catalog/s0392.png,starter
+s0393,Blue Wide-Leg Palazzo,Women,palazzo,bottom,blue,wide_leg,solid,wedding|college,catalog/s0393.png,starter
+s0394,Light Blue Wide-Leg Palazzo,Women,palazzo,bottom,light_blue,wide_leg,solid,wedding|college,catalog/s0394.png,starter
+s0395,Orange Wide-Leg Palazzo,Women,palazzo,bottom,orange,wide_leg,solid,wedding|college,catalog/s0395.png,starter
+s0396,Green Wide-Leg Palazzo,Women,palazzo,bottom,green,wide_leg,solid,wedding|college,catalog/s0396.png,starter
+s0397,Beige Wide-Leg Palazzo,Women,palazzo,bottom,beige,wide_leg,solid,wedding|college,catalog/s0397.png,starter
+s0398,White Wide-Leg Palazzo,Women,palazzo,bottom,white,wide_leg,solid,wedding|college,catalog/s0398.png,starter
+s0399,Rust Wide-Leg Palazzo,Women,palazzo,bottom,rust,wide_leg,solid,wedding|college,catalog/s0399.png,starter
+s0400,Red Wide-Leg Palazzo,Women,palazzo,bottom,red,wide_leg,solid,wedding|college,catalog/s0400.png,starter
+s0401,Black Wide-Leg Palazzo,Women,palazzo,bottom,black,wide_leg,solid,wedding|college,catalog/s0401.png,starter
+s0402,Charcoal Wide-Leg Palazzo,Women,palazzo,bottom,charcoal,wide_leg,solid,wedding|college,catalog/s0402.png,starter
+s0403,Lavender Wide-Leg Palazzo,Women,palazzo,bottom,lavender,wide_leg,solid,wedding|college,catalog/s0403.png,starter
+s0404,Cream Slim Fit Churidar,Men,churidar,bottom,cream,slim,solid,wedding,catalog/s0404.png,starter
+s0405,Maroon Slim Fit Churidar,Men,churidar,bottom,maroon,slim,solid,wedding,catalog/s0405.png,starter
+s0406,Black Slim Fit Churidar,Men,churidar,bottom,black,slim,solid,wedding,catalog/s0406.png,starter
+s0407,White Slim Fit Churidar,Men,churidar,bottom,white,slim,solid,wedding,catalog/s0407.png,starter
+s0408,Beige Slim Fit Churidar,Men,churidar,bottom,beige,slim,solid,wedding,catalog/s0408.png,starter
+s0409,Beige Slim Fit Churidar,Women,churidar,bottom,beige,slim,solid,wedding,catalog/s0409.png,starter
+s0410,Black Slim Fit Churidar,Women,churidar,bottom,black,slim,solid,wedding,catalog/s0410.png,starter
+s0411,Cream Slim Fit Churidar,Women,churidar,bottom,cream,slim,solid,wedding,catalog/s0411.png,starter
+s0412,White Slim Fit Churidar,Women,churidar,bottom,white,slim,solid,wedding,catalog/s0412.png,starter
+s0413,Maroon Slim Fit Churidar,Women,churidar,bottom,maroon,slim,solid,wedding,catalog/s0413.png,starter
+s0414,Blue A-Line Print Dress,Women,dress,onepiece,blue,a_line,print,party|date|college,catalog/s0414.png,starter
+s0415,Khaki Bodycon Dress,Women,dress,onepiece,khaki,bodycon,solid,party|date|college,catalog/s0415.png,starter
+s0416,Olive Relaxed Fit Vertical Stripes Dress,Women,dress,onepiece,olive,relaxed,vertical_stripes,party|date|college,catalog/s0416.png,starter
+s0417,Cream Flared Dress,Women,dress,onepiece,cream,flared,solid,party|date|college,catalog/s0417.png,starter
+s0418,Khaki A-Line Dress,Women,dress,onepiece,khaki,a_line,solid,party|date|college,catalog/s0418.png,starter
+s0419,White A-Line Dress,Women,dress,onepiece,white,a_line,solid,party|date|college,catalog/s0419.png,starter
+s0420,Orange Flared Print Dress,Women,dress,onepiece,orange,flared,print,party|date|college,catalog/s0420.png,starter
+s0421,Brown Bodycon Vertical Stripes Dress,Women,dress,onepiece,brown,bodycon,vertical_stripes,party|date|college,catalog/s0421.png,starter
+s0422,Brown A-Line Print Dress,Women,dress,onepiece,brown,a_line,print,party|date|college,catalog/s0422.png,starter
+s0423,Yellow Relaxed Fit Vertical Stripes Dress,Women,dress,onepiece,yellow,relaxed,vertical_stripes,party|date|college,catalog/s0423.png,starter
+s0424,Cream Bodycon Floral Dress,Women,dress,onepiece,cream,bodycon,floral,party|date|college,catalog/s0424.png,starter
+s0425,Charcoal Flared Floral Dress,Women,dress,onepiece,charcoal,flared,floral,party|date|college,catalog/s0425.png,starter
+s0426,Beige Relaxed Fit Vertical Stripes Dress,Women,dress,onepiece,beige,relaxed,vertical_stripes,party|date|college,catalog/s0426.png,starter
+s0427,Orange Relaxed Fit Print Dress,Women,dress,onepiece,orange,relaxed,print,party|date|college,catalog/s0427.png,starter
+s0428,Purple Wide-Leg Print Jumpsuit,Women,jumpsuit,onepiece,purple,wide_leg,print,party|date|college,catalog/s0428.png,starter
+s0429,Green Print Jumpsuit,Women,jumpsuit,onepiece,green,regular,print,party|date|college,catalog/s0429.png,starter
+s0430,Brown Jumpsuit,Women,jumpsuit,onepiece,brown,regular,solid,party|date|college,catalog/s0430.png,starter
+s0431,Brown Wide-Leg Print Jumpsuit,Women,jumpsuit,onepiece,brown,wide_leg,print,party|date|college,catalog/s0431.png,starter
+s0432,Teal Wide-Leg Print Jumpsuit,Women,jumpsuit,onepiece,teal,wide_leg,print,party|date|college,catalog/s0432.png,starter
+s0433,Cream Wide-Leg Jumpsuit,Women,jumpsuit,onepiece,cream,wide_leg,solid,party|date|college,catalog/s0433.png,starter
+s0434,Red Wide-Leg Jumpsuit,Women,jumpsuit,onepiece,red,wide_leg,solid,party|date|college,catalog/s0434.png,starter
+s0435,Mustard Wide-Leg Print Jumpsuit,Women,jumpsuit,onepiece,mustard,wide_leg,print,party|date|college,catalog/s0435.png,starter
+s0436,Rust Jumpsuit,Women,jumpsuit,onepiece,rust,regular,solid,party|date|college,catalog/s0436.png,starter
+s0437,Olive Jumpsuit,Women,jumpsuit,onepiece,olive,regular,solid,party|date|college,catalog/s0437.png,starter
+s0438,Green Wide-Leg Print Jumpsuit,Women,jumpsuit,onepiece,green,wide_leg,print,party|date|college,catalog/s0438.png,starter
+s0439,Lavender Print Jumpsuit,Women,jumpsuit,onepiece,lavender,regular,print,party|date|college,catalog/s0439.png,starter
+s0440,Orange Jumpsuit,Women,jumpsuit,onepiece,orange,regular,solid,party|date|college,catalog/s0440.png,starter
+s0441,Olive Print Jumpsuit,Women,jumpsuit,onepiece,olive,regular,print,party|date|college,catalog/s0441.png,starter
+s0442,Red Flared Print Anarkali Kurta,Women,anarkali,onepiece,red,flared,print,wedding,catalog/s0442.png,starter
+s0443,Purple Flared Print Anarkali Kurta,Women,anarkali,onepiece,purple,flared,print,wedding,catalog/s0443.png,starter
+s0444,Red Flared Floral Anarkali Kurta,Women,anarkali,onepiece,red,flared,floral,wedding,catalog/s0444.png,starter
+s0445,Yellow Flared Anarkali Kurta,Women,anarkali,onepiece,yellow,flared,solid,wedding,catalog/s0445.png,starter
+s0446,Orange A-Line Floral Anarkali Kurta,Women,anarkali,onepiece,orange,a_line,floral,wedding,catalog/s0446.png,starter
+s0447,Mustard A-Line Floral Anarkali Kurta,Women,anarkali,onepiece,mustard,a_line,floral,wedding,catalog/s0447.png,starter
+s0448,Purple Flared Anarkali Kurta,Women,anarkali,onepiece,purple,flared,solid,wedding,catalog/s0448.png,starter
+s0449,Light Blue Flared Anarkali Kurta,Women,anarkali,onepiece,light_blue,flared,solid,wedding,catalog/s0449.png,starter
+s0450,Blue A-Line Print Anarkali Kurta,Women,anarkali,onepiece,blue,a_line,print,wedding,catalog/s0450.png,starter
+s0451,Purple A-Line Print Anarkali Kurta,Women,anarkali,onepiece,purple,a_line,print,wedding,catalog/s0451.png,starter
+s0452,Pink Flared Anarkali Kurta,Women,anarkali,onepiece,pink,flared,solid,wedding,catalog/s0452.png,starter
+s0453,White A-Line Print Anarkali Kurta,Women,anarkali,onepiece,white,a_line,print,wedding,catalog/s0453.png,starter
+s0454,Charcoal A-Line Floral Anarkali Kurta,Women,anarkali,onepiece,charcoal,a_line,floral,wedding,catalog/s0454.png,starter
+s0455,Red Flared Anarkali Kurta,Women,anarkali,onepiece,red,flared,solid,wedding,catalog/s0455.png,starter
+s0456,Grey Sneakers,Men,sneakers,footwear,grey,regular,solid,college|date|party|gym,catalog/s0456.png,starter
+s0457,White Sneakers,Men,sneakers,footwear,white,regular,solid,college|date|party|gym,catalog/s0457.png,starter
+s0458,Beige Sneakers,Men,sneakers,footwear,beige,regular,solid,college|date|party|gym,catalog/s0458.png,starter
+s0459,Navy Sneakers,Men,sneakers,footwear,navy,regular,solid,college|date|party|gym,catalog/s0459.png,starter
+s0460,Black Sneakers,Men,sneakers,footwear,black,regular,solid,college|date|party|gym,catalog/s0460.png,starter
+s0461,Black Sneakers,Women,sneakers,footwear,black,regular,solid,college|date|party|gym,catalog/s0461.png,starter
+s0462,Beige Sneakers,Women,sneakers,footwear,beige,regular,solid,college|date|party|gym,catalog/s0462.png,starter
+s0463,White Sneakers,Women,sneakers,footwear,white,regular,solid,college|date|party|gym,catalog/s0463.png,starter
+s0464,Grey Sneakers,Women,sneakers,footwear,grey,regular,solid,college|date|party|gym,catalog/s0464.png,starter
+s0465,Navy Sneakers,Women,sneakers,footwear,navy,regular,solid,college|date|party|gym,catalog/s0465.png,starter
+s0466,Grey Sports Shoes,Men,sports_shoes,footwear,grey,regular,solid,gym|college,catalog/s0466.png,starter
+s0467,Blue Sports Shoes,Men,sports_shoes,footwear,blue,regular,solid,gym|college,catalog/s0467.png,starter
+s0468,Black Sports Shoes,Men,sports_shoes,footwear,black,regular,solid,gym|college,catalog/s0468.png,starter
+s0469,Red Sports Shoes,Men,sports_shoes,footwear,red,regular,solid,gym|college,catalog/s0469.png,starter
+s0470,White Sports Shoes,Men,sports_shoes,footwear,white,regular,solid,gym|college,catalog/s0470.png,starter
+s0471,Red Sports Shoes,Women,sports_shoes,footwear,red,regular,solid,gym|college,catalog/s0471.png,starter
+s0472,Blue Sports Shoes,Women,sports_shoes,footwear,blue,regular,solid,gym|college,catalog/s0472.png,starter
+s0473,White Sports Shoes,Women,sports_shoes,footwear,white,regular,solid,gym|college,catalog/s0473.png,starter
+s0474,Black Sports Shoes,Women,sports_shoes,footwear,black,regular,solid,gym|college,catalog/s0474.png,starter
+s0475,Grey Sports Shoes,Women,sports_shoes,footwear,grey,regular,solid,gym|college,catalog/s0475.png,starter
+s0476,Black Formal Shoes,Men,formal_shoes,footwear,black,regular,solid,interview|wedding|party,catalog/s0476.png,starter
+s0477,Brown Formal Shoes,Men,formal_shoes,footwear,brown,regular,solid,interview|wedding|party,catalog/s0477.png,starter
+s0478,Brown Formal Shoes,Women,formal_shoes,footwear,brown,regular,solid,interview|wedding|party,catalog/s0478.png,starter
+s0479,Black Formal Shoes,Women,formal_shoes,footwear,black,regular,solid,interview|wedding|party,catalog/s0479.png,starter
+s0480,Navy Loafers,Men,loafers,footwear,navy,regular,solid,date|party|interview|college,catalog/s0480.png,starter
+s0481,Brown Loafers,Men,loafers,footwear,brown,regular,solid,date|party|interview|college,catalog/s0481.png,starter
+s0482,Black Loafers,Men,loafers,footwear,black,regular,solid,date|party|interview|college,catalog/s0482.png,starter
+s0483,Beige Loafers,Men,loafers,footwear,beige,regular,solid,date|party|interview|college,catalog/s0483.png,starter
+s0484,Navy Loafers,Women,loafers,footwear,navy,regular,solid,date|party|interview|college,catalog/s0484.png,starter
+s0485,Beige Loafers,Women,loafers,footwear,beige,regular,solid,date|party|interview|college,catalog/s0485.png,starter
+s0486,Black Loafers,Women,loafers,footwear,black,regular,solid,date|party|interview|college,catalog/s0486.png,starter
+s0487,Brown Loafers,Women,loafers,footwear,brown,regular,solid,date|party|interview|college,catalog/s0487.png,starter
+s0488,Red Heels,Women,heels,footwear,red,regular,solid,party|wedding|date|interview,catalog/s0488.png,starter
+s0489,White Heels,Women,heels,footwear,white,regular,solid,party|wedding|date|interview,catalog/s0489.png,starter
+s0490,Beige Heels,Women,heels,footwear,beige,regular,solid,party|wedding|date|interview,catalog/s0490.png,starter
+s0491,Pink Heels,Women,heels,footwear,pink,regular,solid,party|wedding|date|interview,catalog/s0491.png,starter
+s0492,Maroon Heels,Women,heels,footwear,maroon,regular,solid,party|wedding|date|interview,catalog/s0492.png,starter
+s0493,Black Heels,Women,heels,footwear,black,regular,solid,party|wedding|date|interview,catalog/s0493.png,starter
+s0494,White Sandals,Men,sandals,footwear,white,regular,solid,college|wedding|date,catalog/s0494.png,starter
+s0495,Brown Sandals,Men,sandals,footwear,brown,regular,solid,college|wedding|date,catalog/s0495.png,starter
+s0496,Beige Sandals,Men,sandals,footwear,beige,regular,solid,college|wedding|date,catalog/s0496.png,starter
+s0497,Black Sandals,Men,sandals,footwear,black,regular,solid,college|wedding|date,catalog/s0497.png,starter
+s0498,White Sandals,Women,sandals,footwear,white,regular,solid,college|wedding|date,catalog/s0498.png,starter
+s0499,Beige Sandals,Women,sandals,footwear,beige,regular,solid,college|wedding|date,catalog/s0499.png,starter
+s0500,Brown Sandals,Women,sandals,footwear,brown,regular,solid,college|wedding|date,catalog/s0500.png,starter
+s0501,Black Sandals,Women,sandals,footwear,black,regular,solid,college|wedding|date,catalog/s0501.png,starter
+s0502,Black Mojari,Men,mojari,footwear,black,regular,solid,wedding,catalog/s0502.png,starter
+s0503,Maroon Mojari,Men,mojari,footwear,maroon,regular,solid,wedding,catalog/s0503.png,starter
+s0504,Cream Mojari,Men,mojari,footwear,cream,regular,solid,wedding,catalog/s0504.png,starter
+s0505,Mustard Mojari,Men,mojari,footwear,mustard,regular,solid,wedding,catalog/s0505.png,starter
+s0506,Beige Mojari,Men,mojari,footwear,beige,regular,solid,wedding,catalog/s0506.png,starter
+s0507,Beige Mojari,Women,mojari,footwear,beige,regular,solid,wedding,catalog/s0507.png,starter
+s0508,Mustard Mojari,Women,mojari,footwear,mustard,regular,solid,wedding,catalog/s0508.png,starter
+s0509,Black Mojari,Women,mojari,footwear,black,regular,solid,wedding,catalog/s0509.png,starter
+s0510,Maroon Mojari,Women,mojari,footwear,maroon,regular,solid,wedding,catalog/s0510.png,starter
+s0511,Cream Mojari,Women,mojari,footwear,cream,regular,solid,wedding,catalog/s0511.png,starter

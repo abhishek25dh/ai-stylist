@@ -1,0 +1,8 @@
+.env
+instance/
+__pycache__/
+*.pyc
+models/*.task
+data/kaggle_images/
+data/kaggle/
+.venv/

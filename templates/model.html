@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model performance · AI Personal Stylist</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AI Personal Stylist</div>
+  <nav><a href="/">Stylist</a><a class="active" href="/model">Model performance</a></nav>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>Recommendation model</h2>
+    <p class="muted small">Predicts a 1–5 star rating for (your profile, a clothing item, the occasion). Four models are trained on the same data and compared on a 20% test set the models never saw; the one with the lowest RMSE is used. It retrains automatically after every 10 new feedback events.</p>
+    <div class="kpis" id="kpis"></div>
+  </section>
+  <section class="card">
+    <h2>Model comparison (test set)</h2>
+    <table id="models"></table>
+    <p class="muted small">RMSE / MAE = average error in stars (lower is better). Like accuracy = how often the model correctly says "would rate ≥ 3.5" or not.</p>
+  </section>
+  <section class="card">
+    <h2>Learning over time</h2>
+    <div id="history"></div>
+    <p class="muted small">Each row is one retraining. As real ratings and swaps grow, the model moves away from the seed rules towards what users actually like.</p>
+  </section>
+  <section class="card">
+    <h2>What the model pays attention to</h2>
+    <div class="bars" id="features"></div>
+  </section>
+  <section class="card">
+    <h2>Training labels: rating distribution</h2>
+    <div class="bars" id="hist"></div>
+  </section>
+  <button class="primary" id="retrain">Retrain now</button> <span class="muted small" id="status"></span>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function bars(rows, max) { return rows.map(([k, v]) => `<div class="bar"><span title="${esc(k)}">${esc(k)}</span>
+  <div class="fill" style="width:${Math.max(2, 100 * v / (max || 1)) * 2.4}px"></div><span>${v}</span></div>`).join(""); }
+async function load() {
+  const d = await (await fetch("/api/model_info")).json();
+  const i = d.info;
+  $("#kpis").innerHTML = [
+    ["Best model", i.best_model], ["Training rows", i.n_rows.toLocaleString()],
+    ["Real feedback rows", (i.n_explicit + i.n_implicit) + ` <span class="small muted">(${i.n_explicit} stars, ${i.n_implicit} implicit)</span>`],
+    ["Body-shape corrections", d.body_labels + ` <span class="small muted">(trains at 30)</span>`],
+  ].map(([k, v]) => `<div class="kpi"><span class="muted small">${k}</span><b>${v}</b></div>`).join("");
+  $("#models").innerHTML = `<tr><th>Model</th><th>RMSE</th><th>MAE</th><th>Like accuracy</th><th>RMSE on real feedback</th><th>Train time</th></tr>` +
+    Object.entries(i.models).map(([n, m]) => `<tr class="${n === i.best_model ? "best" : ""}"><td>${esc(n)}${n === i.best_model ? " (best)" : ""}</td>
+      <td>${m.rmse}</td><td>${m.mae}</td><td>${(m.like_accuracy * 100).toFixed(1)}%</td><td>${m.rmse_real_feedback ?? "-"}</td><td>${m.train_seconds}s</td></tr>`).join("");
+  $("#history").innerHTML = `<table><tr><th>When</th><th>Best model</th><th>Best RMSE</th><th>Seed rows</th><th>Real rows</th></tr>` +
+    d.history.slice().reverse().slice(0, 15).map(h => `<tr><td>${new Date(h.ts * 1000).toLocaleString()}</td><td>${esc(h.best_model)}</td>
+      <td>${h.best_rmse}</td><td>${h.n_seed}</td><td>${h.n_explicit + h.n_implicit}</td></tr>`).join("") + `</table>`;
+  const f = i.top_features || [];
+  $("#features").innerHTML = f.length ? bars(f, f[0][1]) : `<span class="muted">This model type has no feature importances.</span>`;
+  const labels = ["1–1.5", "1.5–2", "2–2.5", "2.5–3", "3–3.5", "3.5–4", "4–4.5", "4.5–5"];
+  const h = i.rating_hist.map((v, k) => [labels[k] + " ★", v]);
+  $("#hist").innerHTML = bars(h, Math.max(...i.rating_hist));
+  $("#status").textContent = d.training ? "Retraining…" : `Catalog: ${d.catalog.items} items · ${d.total_events} feedback events logged`;
+}
+$("#retrain").addEventListener("click", async () => {
+  await fetch("/api/retrain", { method: "POST" }); $("#status").textContent = "Retraining… (about 20 s)";
+  setTimeout(load, 20000);
+});
+load();
+</script>
+</body>
+</html>
