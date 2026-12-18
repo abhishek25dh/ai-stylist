@@ -85,7 +85,7 @@
       <input id="live-q" placeholder="e.g. olive linen shirt, white sneakers">
       <button class="primary" id="live-btn">Search</button>
     </div>
-    {% if not live_enabled %}<p class="muted small">Live search is off. Add SERPAPI_KEY to .env and restart.</p>{% endif %}
+    {% if not live_enabled %}<p class="muted small">Live search is off. Add SERPAPI_KEY or SERPER_API_KEY to .env and restart.</p>{% endif %}
     <p class="muted small">Live Google Shopping results, sorted by how well the model thinks each one suits you. Tap one to try it on or open the shop.</p>
     <div class="grid" id="live-results"></div>
   </section>

@@ -1,4 +1,5 @@
-"""Live product search: real Google Shopping results through SerpApi (set SERPAPI_KEY in .env).
+"""Live product search: real Google Shopping results through SerpApi (SERPAPI_KEY) or Serper.dev
+(SERPER_API_KEY). With both keys, SerpApi is tried first and Serper is the backup.
 
 We don't scrape Google directly: that breaks Google's terms and gets blocked by CAPTCHAs.
 SerpApi returns the same results as clean JSON. Each result is turned into a catalog-style item
@@ -13,6 +14,7 @@ import requests
 from .articles import ARTICLES
 
 ENDPOINT = os.environ.get("SERPAPI_URL", "https://serpapi.com/search.json")
+SERPER_ENDPOINT = os.environ.get("SERPER_URL", "https://google.serper.dev/shopping")
 
 ARTICLE_WORDS = [  # checked in order: more specific first
     ("t-shirt", "tshirt"), ("tshirt", "tshirt"), ("tee", "tshirt"), ("polo", "polo"),
@@ -35,7 +37,7 @@ COLOUR_WORDS = [("light blue", "light_blue"), ("sky blue", "light_blue"), ("navy
 
 
 def enabled():
-    return bool(os.environ.get("SERPAPI_KEY"))
+    return bool(os.environ.get("SERPAPI_KEY") or os.environ.get("SERPER_API_KEY"))
 
 
 def _guess(title, words, default):
@@ -61,14 +63,40 @@ def to_item(r, gender):
                 price=r.get("price", ""), store=r.get("source", ""), link=link)
 
 
-def search(query, gender, country="in", n=20):
-    if not enabled():
-        raise RuntimeError("Live search is off: add SERPAPI_KEY to .env and restart")
-    q = query if gender.lower() in query.lower() else f"{gender.lower()} {query}"
+def _serpapi(q, country):
     r = requests.get(ENDPOINT, timeout=25, params=dict(engine="google_shopping", q=q, gl=country, hl="en",
                                                        api_key=os.environ["SERPAPI_KEY"]))
     data = r.json()
     if data.get("error"):
         raise RuntimeError(data["error"])
-    results = data.get("shopping_results") or data.get("inline_shopping_results") or []
+    return data.get("shopping_results") or data.get("inline_shopping_results") or []
+
+
+def _serper(q, country):
+    r = requests.post(SERPER_ENDPOINT, timeout=25, json=dict(q=q, gl=country, hl="en"),
+                      headers={"X-API-KEY": os.environ["SERPER_API_KEY"], "Content-Type": "application/json"})
+    data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    if r.status_code >= 400:
+        raise RuntimeError(data.get("message") or f"Serper HTTP {r.status_code}")
+    # Serper names a few fields differently from SerpApi
+    return [dict(x, thumbnail=x.get("imageUrl") or x.get("thumbnail"), product_link=x.get("link"))
+            for x in data.get("shopping", [])]
+
+
+def search(query, gender, country="in", n=20):
+    if not enabled():
+        raise RuntimeError("Live search is off: add SERPAPI_KEY or SERPER_API_KEY and restart")
+    q = query if gender.lower() in query.lower() else f"{gender.lower()} {query}"
+    providers = [f for k, f in (("SERPAPI_KEY", _serpapi), ("SERPER_API_KEY", _serper)) if os.environ.get(k)]
+    results, errors = [], []
+    for provider in providers:  # SerpApi first; Serper if SerpApi fails or finds nothing
+        try:
+            results = provider(q, country)
+        except Exception as e:
+            errors.append(str(e))
+            continue
+        if results:
+            break
+    if not results and errors:
+        raise RuntimeError("; ".join(errors))
     return [to_item(x, gender) for x in results[:n] if x.get("thumbnail")]

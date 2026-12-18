@@ -25,8 +25,14 @@ L_SH, R_SH, L_HIP, R_HIP, NOSE, L_ANK, R_ANK = 11, 12, 23, 24, 0, 27, 28
 
 
 # ---------------- Step 1: silhouette ----------------
+LAST_POSE_ERROR = None  # why MediaPipe was skipped last time, shown in the analysis result
+
+
 def _mediapipe(rgb):
+    global LAST_POSE_ERROR
+    LAST_POSE_ERROR = None
     if not os.path.exists(POSE_MODEL):
+        LAST_POSE_ERROR = "pose model file missing (run scripts/setup_models.py)"
         return None
     try:
         import mediapipe as mp
@@ -38,6 +44,7 @@ def _mediapipe(rgb):
         with vision.PoseLandmarker.create_from_options(opts) as lm:
             res = lm.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
         if not res.pose_landmarks:
+            LAST_POSE_ERROR = "no person found by MediaPipe"
             return None
         h, w = rgb.shape[:2]
         pts = {i: (p.x * w, p.y * h, getattr(p, "visibility", 1.0)) for i, p in enumerate(res.pose_landmarks[0])}
@@ -45,6 +52,7 @@ def _mediapipe(rgb):
         return dict(mask=mask, pts=pts, method="mediapipe_pose")
     except Exception as e:  # model/API problems -> fall back
         print("MediaPipe failed:", e)
+        LAST_POSE_ERROR = f"MediaPipe failed: {e}"
         return None
 
 
@@ -218,4 +226,5 @@ def analyze_body(bgr, gender, face=None):
     shape, build, how = classify(m["features"], gender)
     return dict(ok=True, body_shape=shape, build=build, classifier=how, silhouette_method=seg["method"],
                 features=m["features"], measurements={k: m[k] for k in ("height_px", "shoulder_px", "waist_px", "hip_px")},
-                annotated=_annotate(bgr, m, seg["method"]))
+                annotated=_annotate(bgr, m, seg["method"]),
+                **({"pose_error": LAST_POSE_ERROR} if LAST_POSE_ERROR else {}))

@@ -8,5 +8,7 @@ services:
         sync: false
       - key: SERPAPI_KEY
         sync: false
+      - key: SERPER_API_KEY
+        sync: false
       - key: RUNWARE_MODEL
         value: prunaai:p-image@try-on

@@ -229,7 +229,7 @@ $("#live-btn").addEventListener("click", liveSearch);
 $("#live-q").addEventListener("keydown", e => { if (e.key === "Enter") liveSearch(); });
 async function liveSearch() {
   const q = $("#live-q").value.trim(); if (!q) return;
-  if (!LIVE) { toast("Live search is off: add SERPAPI_KEY to .env"); return; }
+  if (!LIVE) { toast("Live search is off: add SERPAPI_KEY or SERPER_API_KEY to .env"); return; }
   $("#live-results").innerHTML = `<div class="spinner"></div>`;
   try {
     const r = await api(liveUrl(q));
@@ -251,7 +251,7 @@ $("#live-results").addEventListener("click", e => {
 $("#alt-live").addEventListener("click", async () => {
   const q = $("#alt-search").value.trim();
   if (!q) { toast("Type what you want first, e.g. black joggers"); return; }
-  if (!LIVE) { toast("Live search is off: add SERPAPI_KEY to .env"); return; }
+  if (!LIVE) { toast("Live search is off: add SERPAPI_KEY or SERPER_API_KEY to .env"); return; }
   clearTimeout(searchT); const token = ++S.searchToken;
   $("#alt-row").innerHTML = `<div class="spinner"></div>`;
   try { const r = await api(liveUrl(q, S.cur.items[S.swapSlot].slot)); if (token === S.searchToken) renderAlts(r.results); }

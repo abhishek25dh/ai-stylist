@@ -23,6 +23,7 @@ The first start trains the models (about 20 s). Stop the app with Ctrl + C.
 |---|---|---|
 | `RUNWARE_API_KEY` | Virtual try-on (`prunaai:p-image@try-on`, about $0.03 a try-on) | The garments are shown instead |
 | `SERPAPI_KEY` | Live Google Shopping search | The search box says it's off |
+| `SERPER_API_KEY` | Backup live search through Serper.dev (2,500 free searches), used if SerpApi fails or runs out | SerpApi only |
 
 **More real clothes (optional):** download the Kaggle *Fashion Product Images (Small)* dataset, then run
 `python scripts/import_kaggle.py --styles styles.csv --images-dir images`. Delete `instance/model.joblib` and restart.
@@ -30,7 +31,7 @@ Without it, the app uses a bundled starter catalog of 511 drawn garments, so it 
 
 ## Host it (from GitHub)
 
-**Render** (free): push this repo to GitHub, then on render.com choose New, then Blueprint, and pick the repo. `render.yaml` and the `Dockerfile` are already set up. Add `RUNWARE_API_KEY` and `SERPAPI_KEY` in the Render dashboard.
+**Render** (free): push this repo to GitHub, then on render.com choose New, then Blueprint, and pick the repo. `render.yaml` and the `Dockerfile` are already set up. Add `RUNWARE_API_KEY`, `SERPAPI_KEY` and `SERPER_API_KEY` in the Render dashboard.
 Render's free plan sleeps after 15 minutes with no visitors. The first visit after that takes about a minute to wake it, so open the link a minute before you need it.
 On free hosting the SQLite feedback database resets when the app redeploys. That's fine for a demo.
 
