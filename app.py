@@ -224,11 +224,36 @@ def api_event():
     return jsonify(ok=True, retraining=started or rec.training, total_events=feedback.count_events())
 
 
+def restore_live_items(items):
+    """Live shopping items only live in memory, so a restarted server forgets them. The page sends the
+    ones it uses (from the wardrobe or history) and they are added back. Only web images are accepted."""
+    from stylist.articles import ARTICLES
+    raw_article = {v: k for k, v in PRETTY.items()}
+    for d in items or []:
+        if not isinstance(d, dict):
+            continue
+        iid, img = str(d.get("id", "")), str(d.get("image", ""))
+        if catalog.get(iid) or not iid.startswith("w") or not img.startswith(("http://", "https://")):
+            continue
+        art = raw_article.get(d.get("article"), d.get("article"))
+        if art not in ARTICLES:
+            continue
+        meta = ARTICLES[art]
+        catalog.add_live(dict(
+            id=iid[:40], name=str(d.get("name", ""))[:200], gender=d.get("gender") or "Women", article=art,
+            slot=meta["slot"], colour=d.get("colour") if d.get("colour") in COLOURS else "grey",
+            fit=d.get("fit") if d.get("fit") in meta["fits"] else meta["fits"][0],
+            pattern=str(d.get("pattern") or "solid")[:30], occasions="|".join(meta["occasions"]),
+            image=img, source="live", price=str(d.get("price", ""))[:40], store=str(d.get("store", ""))[:80],
+            link=str(d.get("shop_url", "")) if str(d.get("shop_url", "")).startswith("http") else ""))
+
+
 @app.post("/api/tryon")
 def api_tryon():
     if not tryon.enabled():
         return jsonify(error="Try-on is off: add RUNWARE_API_KEY to .env and restart"), 400
     d = request.get_json(force=True)
+    restore_live_items(d.get("items"))
     photo = os.path.join(UPLOADS, os.path.basename(d.get("photo_id", "")) + ".jpg")
     if not os.path.exists(photo):
         return jsonify(error="Upload your photo first"), 400

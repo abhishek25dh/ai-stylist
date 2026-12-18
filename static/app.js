@@ -149,7 +149,8 @@ function renderDetail() {
       <div class="acts">
         <button class="btn-s" data-swap="${k}">Change ${it.slot === "onepiece" ? "dress" : it.slot === "footwear" ? "shoes" : it.slot}</button>
         ${it.source === "live" ? "" : `<button class="btn-s real" data-real="${k}">Find real ones</button>`}
-        <a class="btn-s" href="${esc(it.shop_url)}" target="_blank" rel="noopener" data-shop="${esc(it.id)}">Shop similar ↗</a>
+        <button class="btn-s wd ${inWardrobe(it.id) ? "on" : ""}" data-wd="${k}">${inWardrobe(it.id) ? "✓ In wardrobe" : "+ Wardrobe"}</button>
+        <a class="btn-s" href="${esc(it.shop_url)}" target="_blank" rel="noopener" data-shop="${esc(it.id)}">${it.source === "live" ? "Shop ↗" : "Shop similar ↗"}</a>
       </div></div>`).join("");
 }
 function realQuery(it) {  // e.g. "lavender slim fit formal shirt"
@@ -159,7 +160,9 @@ $("#d-items").addEventListener("click", async e => {
   const sw = e.target.closest("[data-swap]");
   const sh = e.target.closest("[data-shop]");
   const rl = e.target.closest("[data-real]");
+  const wd = e.target.closest("[data-wd]");
   if (sh) event_("shop", [sh.dataset.shop]);
+  if (wd) { toggleWardrobe(S.cur.items[+wd.dataset.wd]); renderDetail(); return; }
   if (rl) {
     const k = +rl.dataset.real; const it = S.cur.items[k];
     if (!LIVE) { window.open(it.shop_url, "_blank", "noopener"); toast("Live search is off, so this opens Google Shopping"); return; }
@@ -212,7 +215,7 @@ $("#tryon-btn").addEventListener("click", async () => {
   $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you… (about 10 s)</span></div>`;
   const started = Date.now();
   const startJob = () => api("/api/tryon", { photo_id: S.photoId, item_ids: S.cur.items.map(x => x.id),
-    profile: S.profile, occasion: S.occasion });
+    items: S.cur.items.filter(x => x.source === "live"), profile: S.profile, occasion: S.occasion });
   const fail = msg => { $("#tryon-box").innerHTML = `<span class="muted">Try-on failed: ${esc(msg)}. Press "Try it on" again.</span>`; };
   try {
     let job;
@@ -395,3 +398,56 @@ $("#demo-btn").addEventListener("click", async () => {
   openLook(l);
 });
 seedDemo(); renderHistory();
+
+// ---------- wardrobe: items you saved, kept in this browser ----------
+const WKEY = "stylist_wardrobe_v1";
+let W = (() => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } })();
+const inWardrobe = id => W.some(x => x.id === id);
+function saveW() { try { localStorage.setItem(WKEY, JSON.stringify(W)); } catch { toast("Browser storage is full"); } renderWardrobe(); }
+function toggleWardrobe(it) {
+  if (inWardrobe(it.id)) { W = W.filter(x => x.id !== it.id); toast("Removed from your wardrobe"); }
+  else { W = [{ ...it, added: Date.now() }, ...W]; toast("Added to your wardrobe"); }
+  saveW();
+}
+const slotName = s => s === "onepiece" ? "Dresses" : s === "footwear" ? "Shoes" : s === "top" ? "Tops" : s === "bottom" ? "Bottoms" : s;
+function renderWardrobe() {
+  $("#step-wardrobe").hidden = !W.length;
+  const slots = ["top", "bottom", "onepiece", "footwear"].filter(sl => W.some(x => x.slot === sl));
+  $("#wardrobe").innerHTML = slots.map(sl => `
+    <div class="wd-slot"><b>${slotName(sl)}</b><div class="wd-row">${W.filter(x => x.slot === sl).map(it => `
+      <div class="wd-item ${S.wdPick?.[it.slot] === it.id ? "picked" : ""}" data-wid="${esc(it.id)}" title="Tap to pick for try-on">
+        <img src="${esc(it.image)}" alt="" loading="lazy">
+        <div class="t">${esc(it.name)}</div>
+        <div class="muted small">${esc(it.price || (it.source === "live" ? "" : "Style idea"))}${it.store ? " · " + esc(it.store) : ""}</div>
+        <div class="wd-acts"><a href="${esc(it.shop_url)}" target="_blank" rel="noopener">Shop ↗</a>
+          <button class="link small" data-wdel="${esc(it.id)}">Remove</button></div>
+      </div>`).join("")}</div></div>`).join("");
+  const n = Object.values(S.wdPick || {}).filter(Boolean).length;
+  $("#wd-tryon").disabled = !n;
+  $("#wd-tryon").textContent = n ? `Wear these ${n} together` : "Tap items to wear them together";
+}
+$("#wardrobe").addEventListener("click", e => {
+  const del = e.target.closest("[data-wdel]");
+  if (del) { W = W.filter(x => x.id !== del.dataset.wdel); if (S.wdPick) for (const k in S.wdPick) if (S.wdPick[k] === del.dataset.wdel) delete S.wdPick[k]; saveW(); return; }
+  if (e.target.closest("a")) return;
+  const c = e.target.closest("[data-wid]"); if (!c) return;
+  const it = W.find(x => x.id === c.dataset.wid); S.wdPick = S.wdPick || {};
+  // one item per slot; a dress replaces top + bottom and the other way round
+  if (S.wdPick[it.slot] === it.id) delete S.wdPick[it.slot];
+  else {
+    S.wdPick[it.slot] = it.id;
+    if (it.slot === "onepiece") { delete S.wdPick.top; delete S.wdPick.bottom; }
+    if (it.slot === "top" || it.slot === "bottom") delete S.wdPick.onepiece;
+  }
+  renderWardrobe();
+});
+$("#wd-tryon").addEventListener("click", () => {
+  const items = ["top", "bottom", "onepiece", "footwear"].map(sl => S.wdPick?.[sl]).filter(Boolean)
+    .map(id => W.find(x => x.id === id)).filter(Boolean);
+  if (!items.length) return;
+  if (!S.profile) { toast("Pick a photo first (or tap See a demo)"); $("#step-photo").scrollIntoView({ behavior: "smooth" }); return; }
+  const score = items.reduce((a, x) => a + (+x.score || 4), 0) / items.length;
+  S.outfits.push({ score, reasons: ["from your wardrobe"], items: JSON.parse(JSON.stringify(items)) });
+  openOutfit(S.outfits.length - 1);
+});
+renderWardrobe();

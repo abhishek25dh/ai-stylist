@@ -116,3 +116,14 @@ button.secondary:hover{border-color:#b5542c}
 .credit{text-align:center;margin:10px 0 24px}
 #looks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #looks .names{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* wardrobe */
+.wd-slot{margin-top:12px}
+.wd-row{display:flex;gap:10px;overflow-x:auto;padding:6px 2px}
+.wd-item{flex:0 0 140px;border:2px solid var(--line);border-radius:12px;padding:6px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.wd-item img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f4f0;border-radius:8px}
+.wd-item .t{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wd-item.picked{border-color:var(--accent);box-shadow:0 0 0 2px rgba(181,83,44,.15)}
+.wd-acts{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:auto}
+.wd-acts a{color:var(--accent2)}
+.btn-s.wd.on{background:#eef3f1;border-color:var(--accent2);color:var(--accent2)}
+#wd-tryon:disabled{opacity:.55;cursor:default}
