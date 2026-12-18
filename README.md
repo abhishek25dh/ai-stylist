@@ -1,32 +1,63 @@
+<p align="center"><img src="static/logo.svg" width="72" alt="Attyra logo"></p>
+
 # Attyra: AI Personal Stylist
 
-Upload a full-body photo. The app works out your **body shape, build, skin depth and undertone**, asks what the outfit is for, and recommends outfits with a **machine-learning model that keeps learning from your ratings and swaps**. You can try outfits on (Runware), swap any piece, search real products on Google Shopping, and open "Shop similar" links.
+Upload a full-body photo. Attyra works out your **body shape, build, skin depth and undertone**, asks what the outfit is for, and recommends outfits with a **machine-learning model that keeps learning from your ratings and swaps**. You can try outfits on with AI (Runpod or Runware), swap any piece, search real products on Google Shopping, and save items to a wardrobe.
 
 AIML mini project · Python · Flask · scikit-learn · OpenCV · MediaPipe
 
 **Live app:** https://ai-stylist-8phn.onrender.com · **Full explanation for the viva:** [docs/Attyra_Explained.pdf](docs/Attyra_Explained.pdf)
 
+> The live app is on Render's free plan: if nobody has opened it for 15 minutes, the first visit takes about a minute to wake it up.
+
 ---
 
-## Run it on your computer
+## Download and run it on your computer
+
+You need **Python 3.10 or 3.11** ([python.org/downloads](https://www.python.org/downloads/); on Windows tick "Add Python to PATH") and **Git** ([git-scm.com](https://git-scm.com/downloads)).
+
+**1. Download the code**
+
+```bash
+git clone https://github.com/abhishek25dh/ai-stylist.git
+cd ai-stylist
+```
+
+No Git? On the GitHub page click **Code → Download ZIP**, then unzip it.
+
+**2. Start it**
+
+* **Windows:** double-click **`run_app.bat`**.
+* **Mac / Linux:** run `bash run_app.sh`.
+
+The first run takes a few minutes: it makes a virtual environment, installs the packages, downloads the pose model (about 9 MB) and trains the models (about 20 s). The browser then opens **http://127.0.0.1:8000**. Later runs start in seconds. Stop it with **Ctrl + C**.
+
+**3. Add your keys (optional)**
+
+The first run creates a file called **`.env`**. The app works without any keys; keys only turn on the online extras. Open `.env` in Notepad, paste the keys you have after the `=`, save, and start the app again.
+
+| Key in `.env` | What it turns on | Without it |
+|---|---|---|
+| `RUNPOD_API_KEY` | Virtual try-on with Runpod · P-Image Edit, the default (about 5 s, $0.01) | Runware is used, if set |
+| `RUNWARE_API_KEY` | Virtual try-on with Runware · Pruna Try-On (about 10 s, $0.02); also the backup if Runpod fails | With neither key, the garments are shown instead |
+| `SERPAPI_KEY` | Live Google Shopping search | The search box says it's off |
+| `SERPER_API_KEY` | Backup live search through Serper.dev (2,500 free searches), used if SerpApi fails or runs out | SerpApi only |
+
+`.env` is ignored by Git, so your keys never go to GitHub.
+
+**Get the latest version later:** in the `ai-stylist` folder run `git pull`, then start the app again.
+
+<details><summary>Manual setup (any system)</summary>
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate     Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/setup_models.py        # downloads the MediaPipe pose model (~9 MB)
-cp .env.example .env                  # then put your keys in .env
+cp .env.example .env                  # optional: put your keys in .env
 python app.py                         # opens http://127.0.0.1:8000
 ```
-
-The first start trains the models (about 20 s). Stop the app with Ctrl + C.
-
-| Key in `.env` | What it turns on | Without it |
-|---|---|---|
-| `RUNPOD_API_KEY` | Virtual try-on with Runpod P-Image Edit, the default (about 5 s, $0.01) | Runware is used, if set |
-| `RUNWARE_API_KEY` | Virtual try-on with Runware `prunaai:p-image@try-on` (about 10 s, $0.02); also the backup if Runpod fails | With neither key, the garments are shown instead |
-| `SERPAPI_KEY` | Live Google Shopping search | The search box says it's off |
-| `SERPER_API_KEY` | Backup live search through Serper.dev (2,500 free searches), used if SerpApi fails or runs out | SerpApi only |
+</details>
 
 **More real clothes (optional):** download the Kaggle *Fashion Product Images (Small)* dataset, then run
 `python scripts/import_kaggle.py --styles styles.csv --images-dir images`. Delete `instance/model.joblib` and restart.
@@ -34,7 +65,7 @@ Without it, the app uses a bundled starter catalog of 511 drawn garments, so it 
 
 ## Host it (from GitHub)
 
-**Render** (free): push this repo to GitHub, then on render.com choose New, then Blueprint, and pick the repo. `render.yaml` and the `Dockerfile` are already set up. Add `RUNPOD_API_KEY`, `RUNWARE_API_KEY`, `SERPAPI_KEY` and `SERPER_API_KEY` in the Render dashboard.
+**Render** (free, already set up for this repo: every push to `main` redeploys the live app). To host your own copy: fork the repo, then on render.com choose New, then Blueprint, and pick the repo. `render.yaml` and the `Dockerfile` are already set up. Add `RUNPOD_API_KEY`, `RUNWARE_API_KEY`, `SERPAPI_KEY` and `SERPER_API_KEY` in the Render dashboard.
 Render's free plan sleeps after 15 minutes with no visitors. The first visit after that takes about a minute to wake it, so open the link a minute before you need it.
 On free hosting the SQLite feedback database resets when the app redeploys. That's fine for a demo.
 
@@ -70,7 +101,7 @@ Haar-cascade face detection, then a YCrCb skin mask, then the pixels are convert
 * **Outfits:** outfit score = 75 % predicted stars + 25 % colour match. The best varied combinations are kept. Items you swapped away or rated ≤ 2 are pushed down.
 
 ### 4. App (`app.py`, `templates/`, `static/`)
-Quick-question presets and filters (`stylist/questions.py`, keyword rules, not ML). TF-IDF search over the catalog. Live search through SerpApi: we don't scrape Google directly, because that breaks Google's terms and gets blocked. Live results are ranked by the same model. Runware try-on runs in a background thread. Google Shopping "Shop similar" links. SQLite logging (`stylist/feedback.py`).
+Quick-question presets and filters (`stylist/questions.py`, keyword rules, not ML). TF-IDF search over the catalog. Live search through SerpApi: we don't scrape Google directly, because that breaks Google's terms and gets blocked. Live results are ranked by the same model. Try-on (Runpod · P-Image Edit or Runware · Pruna Try-On, the user picks; each is the other's backup) runs in a background thread. Google Shopping "Shop similar" links. SQLite logging (`stylist/feedback.py`).
 
 ---
 
@@ -81,8 +112,8 @@ Quick-question presets and filters (`stylist/questions.py`, keyword rules, not M
 | Body points & mask | MediaPipe | Measurements, ratios, shape/build classifier, correction-trained Decision Tree |
 | Skin | OpenCV face detector | Skin mask, LAB conversion, K-Means, ITA + undertone classification |
 | Recommendation | scikit-learn algorithms | Feature design, seed data, feedback-to-label design, training/comparison, outfit assembly |
-| Try-on | Runware API | Request building, background job, fallback |
-| Product search | SerpApi | Turning results into items, ranking them with our model |
+| Try-on | Runpod and Runware APIs | Model comparison, prompt with garment colours, background job, fallback between the two |
+| Product search | SerpApi, Serper | Turning results into items, ranking them with our model, fallback |
 
 **Likely questions**
 * *Why simulate seed data?* No public dataset links body shape and skin tone to clothes. Seed rules solve the cold start, and real feedback then moves the model away from them. You can see this in "RMSE on real feedback" and the training history.
