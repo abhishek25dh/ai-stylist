@@ -1,14 +1,3 @@
----
-title: AI Personal Stylist
-emoji: 👗
-colorFrom: red
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Body shape and skin tone outfit recommender
----
-
 # AI Personal Stylist
 
 Upload a full-body photo. The app works out your **body shape, build, skin depth and undertone**, asks what the outfit is for, and recommends outfits with a **machine-learning model that keeps learning from your ratings and swaps**. You can try outfits on (Runware), swap any piece, search real products on Google Shopping, and open "Shop similar" links.
@@ -42,7 +31,7 @@ Without it, the app uses a bundled starter catalog of 511 drawn garments, so it 
 ## Host it (from GitHub)
 
 **Render** (free): push this repo to GitHub, then on render.com choose New, then Blueprint, and pick the repo. `render.yaml` and the `Dockerfile` are already set up. Add `RUNWARE_API_KEY` and `SERPAPI_KEY` in the Render dashboard.
-**Hugging Face Spaces** (free, recommended: 16 GB RAM, sleeps only after ~48 h idle): create a *Docker* Space and push this repo to it. The settings block at the top of this README configures the Space. Add `RUNWARE_API_KEY` and `SERPAPI_KEY` under the Space's *Settings → Variables and secrets* as **secrets**.
+Render's free plan sleeps after 15 minutes with no visitors. The first visit after that takes about a minute to wake it, so open the link a minute before you need it.
 On free hosting the SQLite feedback database resets when the app redeploys. That's fine for a demo.
 
 ---
