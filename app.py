@@ -38,6 +38,17 @@ catalog = Catalog()
 rec = Recommender(catalog)
 print(f"Ready: {len(catalog.items)} catalog items, best model = {rec.info['best_model']}")
 
+# Demo: a stock photo with its outfit and a ready-made try-on (static/demo). Its real products are added
+# to the catalog so they can also be swapped, rated and tried on again.
+DEMO_PATH = os.path.join(ROOT, "static", "demo", "demo.json")
+DEMO = None
+if os.path.exists(DEMO_PATH):
+    import json
+    with open(DEMO_PATH, encoding="utf-8") as f:
+        DEMO = json.load(f)
+    for it in DEMO.get("items", []):
+        catalog.add_live({k: v for k, v in it.items() if k != "score"})
+
 
 def uid():
     return request.cookies.get("uid") or "anon"
@@ -99,6 +110,16 @@ def kaggle_img(name):
 
 
 # ---------------- API ----------------
+@app.get("/api/demo")
+def api_demo():
+    if not DEMO:
+        return jsonify(error="No demo here"), 404
+    d = {k: v for k, v in DEMO.items() if k != "items"}
+    d["outfit"] = dict(DEMO["outfit"], items=[item_json(i["id"], dict(score=i.get("score", 4.0)))
+                                              for i in DEMO.get("items", []) if catalog.get(i["id"])])
+    return jsonify(d)
+
+
 @app.post("/api/analyze")
 def api_analyze():
     f = request.files.get("photo")
@@ -214,6 +235,9 @@ def api_tryon():
     srcs = []
     for iid in d.get("item_ids", []):
         it = catalog.get(iid)
+        # Drawn starter shoes confuse the try-on model (they come out as a band at the waist); skip them
+        if it and it.get("source") == "starter" and it.get("slot") == "footwear":
+            continue
         if it:
             img = it["image"]
             srcs.append(img if img.startswith("http") else

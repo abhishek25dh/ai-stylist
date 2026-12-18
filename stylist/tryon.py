@@ -31,10 +31,23 @@ def _image_ref(src, static_dir):
         return f"data:{mime};base64," + base64.b64encode(f.read()).decode()
 
 
+def _person_ref(path, max_side=1024):
+    """Smaller JPEG of the person photo: less to upload, so the try-on comes back sooner."""
+    import cv2
+    img = cv2.imread(path)
+    if img is None:
+        return _image_ref(path, "")
+    s = max_side / max(img.shape[:2])
+    if s < 1:
+        img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 88])
+    return "data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode()
+
+
 def _run(job_id, person_path, garment_srcs, static_dir):
     job = _jobs[job_id]
     try:
-        refs = [{"image": _image_ref(person_path, static_dir), "role": "person"}]
+        refs = [{"image": _person_ref(person_path), "role": "person"}]
         refs += [{"image": _image_ref(g, static_dir), "role": "garment"} for g in garment_srcs]
         task = {
             "taskType": "imageInference",

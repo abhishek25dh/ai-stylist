@@ -33,9 +33,22 @@
         </ul>
         <button class="primary" id="analyze" disabled>Analyse my photo</button>
         <button class="link" id="manual">No photo? Set my profile by hand</button>
+        <button class="secondary" id="demo-btn">See a demo (no upload needed)</button>
         <p class="muted small">Your photo is only used by this app. It is only sent to the try-on service when you press "Try it on".</p>
       </div>
     </div>
+    <div class="history" id="photo-history" hidden>
+      <div class="hist-head"><b>Your photos</b><span class="muted small">Tap one to use it again</span>
+        <button class="link small" id="clear-history">Clear history</button></div>
+      <div class="hist-row" id="hist-photos"></div>
+    </div>
+  </section>
+
+  <!-- saved try-ons -->
+  <section class="card" id="step-looks" hidden>
+    <h2>Your looks</h2>
+    <p class="muted small">Every try-on is saved here, in this browser. Tap one to see it again.</p>
+    <div class="grid" id="looks"></div>
   </section>
 
   <!-- STEP 2: profile -->
@@ -125,6 +138,12 @@
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lb-img" alt="Try-on, full size">
+  <div class="lb-bar"><a class="btn-s" id="lb-dl" download="try-on.jpg" target="_blank" rel="noopener">Download</a>
+    <button class="btn-s">Close</button></div>
+</div>
+<p class="credit muted small">Demo photo by Minimalism on Unsplash.</p>
 
 <script>
 const SHAPES = {{ shapes|tojson }};

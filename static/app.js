@@ -30,14 +30,21 @@ $("#gender").addEventListener("click", e => {
 function fillShapes() {
   $("#p-shape").innerHTML = SHAPES[S.gender].map(s => `<option value="${s}">${pretty(s)}</option>`).join("");
 }
+async function uploadPhoto(file) {  // sends the photo for analysis; also gives the server a copy for try-on
+  const fd = new FormData(); fd.append("photo", file); fd.append("gender", S.gender);
+  const r = await api("/api/analyze", fd);
+  S.photoFile = file; S.photoId = r.photo_id;
+  return r;
+}
 $("#analyze").addEventListener("click", async () => {
   const f = $("#photo").files[0]; if (!f) return;
-  const fd = new FormData(); fd.append("photo", f); fd.append("gender", S.gender);
   $("#analyze").disabled = true; $("#analyze").textContent = "Analysing…";
   try {
-    const r = await api("/api/analyze", fd);
-    S.photoId = r.photo_id; S.body = r.body; S.profile = r.profile;
+    const r = await uploadPhoto(f);
+    S.body = r.body; S.profile = r.profile; S.photoKey = r.photo_id;
     showProfile(r);
+    addPhoto({ key: r.photo_id, src: await shrink(URL.createObjectURL(f)), gender: S.gender,
+               analysis: { body: { ...r.body, annotated: undefined }, skin: r.skin, profile: r.profile } });
   } catch (e) { toast(e.message); }
   $("#analyze").disabled = false; $("#analyze").textContent = "Analyse my photo";
 });
@@ -51,7 +58,9 @@ function showProfile(r) {
   fillShapes(); syncProfileForm();
   const notes = [];
   if (r) {
-    if (r.body.ok) { $("#annotated").src = r.body.annotated; $("#annotated").hidden = false;
+    $("#annotated").hidden = !r.body.annotated;
+    if (r.body.annotated) $("#annotated").src = r.body.annotated;
+    if (r.body.ok) {
       notes.push(`Body: ${r.body.silhouette_method}, classifier: ${r.body.classifier}. Shoulder/hip ${r.body.features.shoulder_hip}, waist/hip ${r.body.features.waist_hip}.`);
     } else notes.push("Body: " + r.body.reason);
     if (r.skin.ok) { $("#skin-swatch").style.background = r.skin.skin_hex;
@@ -139,13 +148,27 @@ function renderDetail() {
         <div class="muted small">${esc(it.article)} · ${pretty(it.fit)} · ${pretty(it.pattern)} · model score ${(+it.score).toFixed(1)}</div></div>
       <div class="acts">
         <button class="btn-s" data-swap="${k}">Change ${it.slot === "onepiece" ? "dress" : it.slot === "footwear" ? "shoes" : it.slot}</button>
+        ${it.source === "live" ? "" : `<button class="btn-s real" data-real="${k}">Find real ones</button>`}
         <a class="btn-s" href="${esc(it.shop_url)}" target="_blank" rel="noopener" data-shop="${esc(it.id)}">Shop similar ↗</a>
       </div></div>`).join("");
+}
+function realQuery(it) {  // e.g. "lavender slim fit formal shirt"
+  return it.name.toLowerCase();
 }
 $("#d-items").addEventListener("click", async e => {
   const sw = e.target.closest("[data-swap]");
   const sh = e.target.closest("[data-shop]");
+  const rl = e.target.closest("[data-real]");
   if (sh) event_("shop", [sh.dataset.shop]);
+  if (rl) {
+    const k = +rl.dataset.real; const it = S.cur.items[k];
+    if (!LIVE) { window.open(it.shop_url, "_blank", "noopener"); toast("Live search is off, so this opens Google Shopping"); return; }
+    S.swapSlot = k; $("#alts").hidden = false;
+    $("#alts-title").textContent = `Real ${it.article.toLowerCase()}s like this`;
+    $("#alt-search").value = realQuery(it);
+    $("#alts").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return liveAlts(realQuery(it));
+  }
   if (!sw) return;
   const k = +sw.dataset.swap; S.swapSlot = k; const it = S.cur.items[k];
   $("#alts").hidden = false; $("#alts-title").textContent = `Swap ${it.article.toLowerCase()}`;
@@ -185,19 +208,32 @@ $("#tryon-btn").addEventListener("click", async () => {
     $("#tryon-box").innerHTML = `<div class="pics">${S.cur.items.map(it => `<img src="${esc(it.image)}" style="width:48%;margin:1%">`).join("")}</div>`;
     toast("Try-on is off. Showing the garments instead"); return;
   }
-  if (!S.photoId) { toast("Upload your photo first to use try-on"); return; }
-  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you… (10–40 s)</span></div>`;
+  if (!S.photoId && !S.photoFile) { toast("Upload your photo first to use try-on"); return; }
+  $("#tryon-box").innerHTML = `<div><div class="spinner"></div><span class="muted">Dressing you… (about 10 s)</span></div>`;
+  const started = Date.now();
+  const startJob = () => api("/api/tryon", { photo_id: S.photoId, item_ids: S.cur.items.map(x => x.id),
+    profile: S.profile, occasion: S.occasion });
+  const fail = msg => { $("#tryon-box").innerHTML = `<span class="muted">Try-on failed: ${esc(msg)}. Press "Try it on" again.</span>`; };
   try {
-    const { job } = await api("/api/tryon", { photo_id: S.photoId, item_ids: S.cur.items.map(x => x.id),
-      profile: S.profile, occasion: S.occasion });
+    let job;
+    if (!S.photoId) await uploadPhoto(S.photoFile);  // photo picked from history: give the server a copy
+    try { ({ job } = await startJob()); }
+    catch (e) {  // the free server restarts when idle and forgets uploads: send the photo again, then retry
+      if (!S.photoFile || !/photo/i.test(e.message)) throw e;
+      await uploadPhoto(S.photoFile); ({ job } = await startJob());
+    }
     const poll = async () => {
-      const s = await api(`/api/tryon/${job}`);
-      if (s.status === "running") return setTimeout(poll, 2000);
-      if (s.status === "done") $("#tryon-box").innerHTML = `<img src="${esc(s.image)}" alt="Try-on result">`;
-      else { $("#tryon-box").innerHTML = `<span class="muted">Try-on failed: ${esc(s.error)}</span>`; }
+      let s;
+      try { s = await api(`/api/tryon/${job}`); } catch (e) { return fail(e.message); }
+      if (s.status === "running") return Date.now() - started > 90000 ? fail("it took too long") : setTimeout(poll, 1000);
+      if (s.status === "done") {
+        showTryon(s.image, `Done in ${s.seconds} s · saved to your looks`);
+        addLook({ image: s.image, outfit: JSON.parse(JSON.stringify(S.cur)), occasion: S.occasion, seconds: s.seconds });
+      }
+      else fail(s.error);
     };
     poll();
-  } catch (e) { $("#tryon-box").innerHTML = `<span class="muted">${esc(e.message)}</span>`; }
+  } catch (e) { fail(e.message); }
 });
 function setStars(n) { document.querySelectorAll("#stars button").forEach(b => b.classList.toggle("on", +b.dataset.r <= n)); }
 $("#stars").addEventListener("click", async e => {
@@ -248,12 +284,114 @@ $("#live-results").addEventListener("click", e => {
   S.outfits.push({ score: it.score, reasons: [`${it.price || ""} ${it.store ? "at " + it.store : ""}`.trim()], items: [it] });
   openOutfit(S.outfits.length - 1);
 });
-$("#alt-live").addEventListener("click", async () => {
+async function liveAlts(q) {
+  clearTimeout(searchT); const token = ++S.searchToken;
+  $("#alt-row").innerHTML = `<div class="spinner"></div>`;
+  try {
+    const r = await api(liveUrl(q, S.cur.items[S.swapSlot].slot));
+    if (token !== S.searchToken) return;
+    if (r.results.length) renderAlts(r.results);
+    else $("#alt-row").innerHTML = `<span class="muted small">No real products found for "${esc(q)}". Try fewer words.</span>`;
+  } catch (e) { $("#alt-row").innerHTML = `<span class="muted small">${esc(e.message)}</span>`; }
+}
+$("#alt-live").addEventListener("click", () => {
   const q = $("#alt-search").value.trim();
   if (!q) { toast("Type what you want first, e.g. black joggers"); return; }
   if (!LIVE) { toast("Live search is off: add SERPAPI_KEY or SERPER_API_KEY to .env"); return; }
-  clearTimeout(searchT); const token = ++S.searchToken;
-  $("#alt-row").innerHTML = `<div class="spinner"></div>`;
-  try { const r = await api(liveUrl(q, S.cur.items[S.swapSlot].slot)); if (token === S.searchToken) renderAlts(r.results); }
-  catch (e) { $("#alt-row").innerHTML = `<span class="muted small">${esc(e.message)}</span>`; }
+  liveAlts(q);
 });
+
+// ---------- history: your photos and looks, kept in this browser ----------
+const HKEY = "stylist_history_v1";
+function loadH() { try { return JSON.parse(localStorage.getItem(HKEY)) || { photos: [], looks: [] }; } catch { return { photos: [], looks: [] }; } }
+let H = loadH();
+function saveH() {
+  for (;;) {  // browser storage is ~5 MB: drop the oldest entries until it fits
+    try { localStorage.setItem(HKEY, JSON.stringify(H)); break; }
+    catch (e) { if (H.looks.length > 1) H.looks.pop(); else if (H.photos.length > 1) H.photos.pop(); else break; }
+  }
+  renderHistory();
+}
+async function shrink(src, max = 640) {  // small JPEG data URL, so many photos fit in storage
+  const img = new Image(); img.crossOrigin = "anonymous"; img.src = src; await img.decode();
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.85);
+}
+async function keepImage(url) {  // try-on links can expire, so keep a copy when the browser allows it
+  try { return await shrink(url, 900); } catch { return url; }
+}
+function addPhoto(p) {
+  H.photos = [{ ...p, date: Date.now() }, ...H.photos.filter(x => x.key !== p.key)].slice(0, 8); saveH();
+}
+async function addLook(l) {
+  const look = { ...l, id: Date.now().toString(36), date: Date.now(), photoKey: S.photoKey, image: await keepImage(l.image) };
+  H.looks = [look, ...H.looks].slice(0, 20); saveH();
+}
+const when = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function renderHistory() {
+  $("#photo-history").hidden = !H.photos.length;
+  $("#hist-photos").innerHTML = H.photos.map((p, i) => `
+    <button class="hist" data-ph="${i}" title="${p.demo ? "Demo photo" : "Uploaded " + when(p.date)}">
+      <img src="${esc(p.src)}" alt=""><span>${p.demo ? "Demo" : when(p.date)}</span></button>`).join("");
+  $("#step-looks").hidden = !H.looks.length;
+  $("#looks").innerHTML = H.looks.map((l, i) => `
+    <div class="outfit look" data-look="${i}"><div class="pics one"><img src="${esc(l.image)}" alt="Try-on" loading="lazy"></div>
+      <div class="meta"><span class="badge">${l.demo ? "Demo" : when(l.date)}</span>
+        <div class="names">${l.outfit.items.map(it => esc(it.name)).join(" + ")}</div></div></div>`).join("");
+}
+async function usePhoto(p) {
+  S.gender = p.gender;
+  document.querySelectorAll("#gender button").forEach(x => x.classList.toggle("on", x.dataset.v === p.gender));
+  $("#preview").src = p.src; $("#preview").hidden = false; $("#drop-text").hidden = true;
+  const blob = await (await fetch(p.src)).blob();
+  S.photoFile = new File([blob], "photo.jpg", { type: blob.type || "image/jpeg" });
+  S.photoId = null; S.photoKey = p.key;
+  S.body = p.analysis.body; S.profile = { ...p.analysis.profile };
+  showProfile(p.analysis);
+}
+$("#hist-photos").addEventListener("click", e => { const b = e.target.closest("[data-ph]"); if (b) usePhoto(H.photos[+b.dataset.ph]); });
+function openLook(l) {
+  S.outfits.push(JSON.parse(JSON.stringify(l.outfit)));
+  openOutfit(S.outfits.length - 1);
+  showTryon(l.image, l.demo ? "Demo try-on, made earlier with these real products" : `Saved try-on · ${when(l.date)}`);
+}
+$("#looks").addEventListener("click", e => { const c = e.target.closest("[data-look]"); if (c) openLook(H.looks[+c.dataset.look]); });
+$("#clear-history").addEventListener("click", () => {
+  if (!confirm("Remove your saved photos and looks from this browser?")) return;
+  H = { photos: [], looks: [], seeded: true }; saveH();
+});
+
+// ---------- full-size try-on viewer ----------
+function showTryon(src, caption) {
+  $("#tryon-box").innerHTML = `<img src="${esc(src)}" alt="Try-on result" class="zoomable" title="Tap to view full size">
+    <div class="muted small">${esc(caption || "")} · tap to view full size</div>`;
+}
+$("#tryon-box").addEventListener("click", e => { const img = e.target.closest("img.zoomable"); if (img) openLightbox(img.src); });
+function openLightbox(src) {
+  $("#lb-img").src = src; $("#lb-dl").href = src; $("#lightbox").hidden = false;
+}
+$("#lightbox").addEventListener("click", e => { if (e.target.id !== "lb-dl") $("#lightbox").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").hidden = true; });
+
+// ---------- demo: a stock photo with everything already done ----------
+async function seedDemo() {
+  if (H.seeded) return;
+  try {
+    const d = await api("/api/demo");
+    H.photos.push({ key: "demo", demo: true, src: d.photo, gender: d.gender, analysis: d.analysis, date: 0 });
+    H.looks.push({ id: "demo", demo: true, date: 0, photoKey: "demo", image: d.tryon, outfit: d.outfit, occasion: d.occasion });
+    H.seeded = true; saveH();
+  } catch (e) { console.warn("demo", e); }
+}
+$("#demo-btn").addEventListener("click", async () => {
+  await seedDemo();
+  const p = H.photos.find(x => x.demo), l = H.looks.find(x => x.demo);
+  if (!p || !l) { toast("Demo isn't available"); return; }
+  await usePhoto(p);
+  const chip = document.querySelector(`#presets .chip[data-occ="${l.occasion}"]`);
+  if (chip) chip.click();
+  openLook(l);
+});
+seedDemo(); renderHistory();

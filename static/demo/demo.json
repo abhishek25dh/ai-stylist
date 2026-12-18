@@ -1,0 +1,114 @@
+{
+ "gender": "Men",
+ "occasion": "interview",
+ "preset": "interview",
+ "filters": {
+  "solid_only": true
+ },
+ "analysis": {
+  "body": {
+   "body_shape": "inverted_triangle",
+   "build": "average",
+   "classifier": "rules",
+   "features": {
+    "hip_height": 0.199,
+    "shoulder_hip": 1.368,
+    "waist_height": 0.193,
+    "waist_hip": 0.969,
+    "waist_shoulder": 0.709
+   },
+   "measurements": {
+    "height_px": 818,
+    "hip_px": 163,
+    "shoulder_px": 223,
+    "waist_px": 158
+   },
+   "ok": true,
+   "silhouette_method": "mediapipe_pose"
+  },
+  "skin": {
+   "cluster_shares": [
+    0.387,
+    0.335,
+    0.279
+   ],
+   "face_box": [
+    298,
+    182,
+    86,
+    86
+   ],
+   "hue_angle": 29.0,
+   "ita": 68.9,
+   "ita_class": "very light",
+   "lab": [
+    77.2,
+    18.9,
+    10.5
+   ],
+   "method": "haar+ycrcb+kmeans(LAB)",
+   "ok": true,
+   "skin_depth": "light",
+   "skin_hex": "#e5b1ac",
+   "undertone": "cool"
+  },
+  "profile": {
+   "body_shape": "inverted_triangle",
+   "build": "average",
+   "gender": "Men",
+   "skin_depth": "light",
+   "undertone": "cool"
+  }
+ },
+ "outfit": {
+  "score": 4.4,
+  "reasons": [
+   "a darker plain top softens broad shoulders",
+   "maroon suits your cool undertone",
+   "volume below balances broad shoulders"
+  ],
+  "item_ids": [
+   "demo_blazer",
+   "demo_trousers"
+  ]
+ },
+ "tryon": "/static/demo/tryon.jpg",
+ "credit": "Photo by Minimalism on Unsplash (unsplash.com/@minimalism_brand)",
+ "items": [
+  {
+   "id": "demo_blazer",
+   "name": "COOFANDY Men's Blazer Casual Sports Coat One Button Suit Coats Dinner Jackets Slim Fit Blazers for Male Burgundy",
+   "gender": "Men",
+   "article": "blazer",
+   "slot": "top",
+   "colour": "maroon",
+   "fit": "slim",
+   "pattern": "solid",
+   "occasions": "interview|party|wedding",
+   "image": "demo/blazer.jpg",
+   "source": "live",
+   "price": "₹11,212",
+   "store": "cliqnshop.com",
+   "link": "https://www.google.com/search?ibp=oshop&q=men maroon slim fit blazer&prds=productid:17993875632662317036,headlineOfferDocid:17993875632662317036,imageDocid:2552382910095946061,rds:PC_17471736104284073565|PROD_PC_17471736104284073565,pvt:a&hl=en&gl=in&udm=28",
+   "score": 4.52
+  },
+  {
+   "id": "demo_trousers",
+   "name": "Wrogn Men Classic Straight Fit Cotton Blended Trouser",
+   "gender": "Men",
+   "article": "trousers",
+   "slot": "bottom",
+   "colour": "grey",
+   "fit": "straight",
+   "pattern": "solid",
+   "occasions": "interview|wedding|party|date",
+   "image": "demo/trousers.jpg",
+   "source": "live",
+   "price": "₹2,399",
+   "store": "WROGN",
+   "link": "https://www.google.com/search?ibp=oshop&q=men charcoal straight fit trousers&prds=catalogid:9486023108219413979,productid:10506712879316775494,headlineOfferDocid:12821145040853187745,imageDocid:9677106003584683742,rds:PC_17774270771298941322|PROD_PC_17774270771298941322,gpcid:8342002281449656289,pvt:a&hl=en&gl=in&udm=28",
+   "score": 4.29
+  }
+ ],
+ "photo": "/static/demo/person.jpg"
+}
