@@ -6,3 +6,4 @@ models/*.task
 data/kaggle_images/
 data/kaggle/
 .venv/
+static/catalog/

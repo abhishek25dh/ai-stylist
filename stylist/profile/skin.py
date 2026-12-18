@@ -27,20 +27,23 @@ def detect_face(bgr):
     h, w = bgr.shape[:2]
     up = max(1.0, 900 / max(h, w))  # small photos: enlarge so the detector can see the face
     img = cv2.resize(bgr, None, fx=up, fy=up, interpolation=cv2.INTER_CUBIC) if up > 1 else bgr
-    gray = cv2.equalizeHist(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
-    faces = _FACE.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=6,
-                                   minSize=(max(30, img.shape[1] // 30),) * 2)
-    good = []
-    for (x, y, fw, fh) in faces:
-        x, y, fw, fh = [int(v / up) for v in (x, y, fw, fh)]
-        if y > h * 0.6 or fw > w * 0.45:
-            continue
-        if _skin_ratio(bgr[y:y + fh, x:x + fw]) < 0.3:
-            continue
-        good.append((x, y, fw, fh))
-    if not good:
-        return None
-    return max(good, key=lambda f: f[2] * f[3])
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    # Plain greyscale first: on bright studio backgrounds, histogram equalisation washes the face out.
+    # Equalised greyscale second: it helps dim or low-contrast photos.
+    for g in (gray, cv2.equalizeHist(gray)):
+        faces = _FACE.detectMultiScale(g, scaleFactor=1.08, minNeighbors=6,
+                                       minSize=(max(30, img.shape[1] // 30),) * 2)
+        good = []
+        for (x, y, fw, fh) in faces:
+            x, y, fw, fh = [int(v / up) for v in (x, y, fw, fh)]
+            if y > h * 0.6 or fw > w * 0.45:
+                continue
+            if _skin_ratio(bgr[y:y + fh, x:x + fw]) < 0.3:
+                continue
+            good.append((x, y, fw, fh))
+        if good:
+            return max(good, key=lambda f: f[2] * f[3])
+    return None
 
 
 def skin_pixels(face_bgr):
