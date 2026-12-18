@@ -110,6 +110,24 @@ def _runpod(person_path, garments, static_dir):
     return url, out.get("cost")
 
 
+def _inline(url, max_side=900):
+    """Fetch the result and send it to the page as a small JPEG data URI. The page keeps it in its history,
+    so saved looks still show after the provider's link expires (and Runpod's links can't be copied by the page)."""
+    if url.startswith("data:"):
+        return url
+    try:
+        import cv2
+        import numpy as np
+        img = cv2.imdecode(np.frombuffer(requests.get(url, timeout=30).content, np.uint8), cv2.IMREAD_COLOR)
+        s = max_side / max(img.shape[:2])
+        if s < 1:
+            img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+        ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        return "data:image/jpeg;base64," + base64.b64encode(buf.tobytes()).decode()
+    except Exception:
+        return url
+
+
 CALL = {"runpod": _runpod, "runware": _runware}
 LABEL = {"runpod": "Runpod · P-Image Edit", "runware": "Runware · Pruna Try-On"}
 
@@ -123,6 +141,7 @@ def _run(job_id, person_path, garments, static_dir, provider):
             continue
         try:
             url, cost = CALL[p](person_path, garments, static_dir)
+            url = _inline(url)
             job.update(status="done", image=url, cost=cost, provider=p, provider_label=LABEL[p],
                        fallback=p != provider, note="; ".join(errors))
             break

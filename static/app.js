@@ -30,8 +30,9 @@ $("#gender").addEventListener("click", e => {
 function fillShapes() {
   $("#p-shape").innerHTML = SHAPES[S.gender].map(s => `<option value="${s}">${pretty(s)}</option>`).join("");
 }
-async function uploadPhoto(file) {  // sends the photo for analysis; also gives the server a copy for try-on
+async function uploadPhoto(file, analyse = true) {  // sends the photo for analysis; also gives the server a copy for try-on
   const fd = new FormData(); fd.append("photo", file); fd.append("gender", S.gender);
+  if (!analyse) fd.append("analyse", "0");  // copy only, no analysis: much faster
   const r = await api("/api/analyze", fd);
   S.photoFile = file; S.photoId = r.photo_id;
   return r;
@@ -232,11 +233,11 @@ $("#tryon-btn").addEventListener("click", async () => {
   const fail = msg => { $("#tryon-box").innerHTML = `<span class="muted">Try-on failed: ${esc(msg)}. Press "Try it on" again.</span>`; };
   try {
     let job;
-    if (!S.photoId) await uploadPhoto(S.photoFile);  // photo picked from history: give the server a copy
+    if (!S.photoId) await uploadPhoto(S.photoFile, false);  // photo picked from history: give the server a copy
     try { ({ job } = await startJob()); }
     catch (e) {  // the free server restarts when idle and forgets uploads: send the photo again, then retry
       if (!S.photoFile || !/photo/i.test(e.message)) throw e;
-      await uploadPhoto(S.photoFile); ({ job } = await startJob());
+      await uploadPhoto(S.photoFile, false); ({ job } = await startJob());
     }
     const poll = async () => {
       let s;

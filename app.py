@@ -137,6 +137,8 @@ def api_analyze():
     path = os.path.join(UPLOADS, photo_id + ".jpg")
     cv2.imwrite(path, bgr, [cv2.IMWRITE_JPEG_QUALITY, 90])
     os.remove(raw)
+    if request.form.get("analyse") == "0":  # try-on only needs the server to have a copy: skip the slow analysis
+        return jsonify(photo_id=photo_id)
     res = analyze_photo(path, gender)
     res["photo_id"] = photo_id
     return jsonify(res)
