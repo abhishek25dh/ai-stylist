@@ -1,0 +1,3 @@
+# Keep script line endings right on every system
+*.sh  text eol=lf
+*.bat text eol=crlf
