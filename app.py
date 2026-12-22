@@ -276,6 +276,20 @@ def api_tryon():
             src = (img if img.startswith("http") else
                    os.path.join(KAGGLE_IMG, img.split("/", 1)[1]) if img.startswith("kaggle_img/") else img)
             desc = f'{it["colour"].replace("_", " ")} {PRETTY.get(it["article"], it["article"]).lower()}'
+            # Only Lite's fixed garment illustrations carry sleeve information.
+            lite_types = {
+                "0": "short-sleeved crew-neck T-shirt with hems above the elbows",
+                "1": "long-sleeved crew-neck T-shirt with both sleeves covering the arms to the wrists, cuffs down",
+                "2": "short-sleeved collared button-up shirt with hems above the elbows",
+                "3": "long-sleeved collared button-up shirt with both sleeves down to the wrists, no rolling",
+                "4": "formal button-up shirt with both sleeves down to the wrists",
+            }
+            if isinstance(iid, str) and iid.startswith("wpair3x"):
+                codes = iid[7:].split("x")
+                if len(codes) == 2 and codes[0] in lite_types and codes[1].isdigit():
+                    expected = f"https://attyra-lite.vercel.app/assets/a{codes[0]}_{codes[1]}.png"
+                    if src == expected:
+                        desc = it["colour"].replace("_", " ") + " " + lite_types[codes[0]]
             srcs.append(dict(src=src, desc=desc))
     if not srcs:
         return jsonify(error="Nothing to try on in this outfit"), 400
